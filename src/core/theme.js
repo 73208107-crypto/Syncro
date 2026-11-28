@@ -42,7 +42,7 @@ export function applyTheme(theme, { persist = true } = {}) {
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', next === 'light' ? '#F4F7FB' : '#0B132B');
+    metaTheme.setAttribute('content', next === 'light' ? '#F7F5F0' : '#0B132B');
   }
 
   const isLight = next === 'light';

@@ -23,7 +23,7 @@
 
 <!-- Franja de Modo Invitado -->
 <div id="guestModeBanner" class="guest-mode-banner hidden" role="status" style="background:rgba(34,211,238,0.12);border-bottom:1px solid rgba(34,211,238,0.3);color:var(--cyan-400);padding:8px 16px;text-align:center;font-size:13px;font-weight:500;">
-  <span>🌱 Estás en modo prueba · <a href="index.html#auth" id="guestSignupLink" style="color:#fff;text-decoration:underline;font-weight:600;">Crea tu cuenta gratis</a> para sincronizar entre PC y celular.</span>
+  <span>🌱 Estás en modo prueba · <a href="index.html#auth" id="guestSignupLink" style="color:inherit;text-decoration:underline;font-weight:700;">Crea tu cuenta gratis</a> para sincronizar entre PC y celular.</span>
 </div>
 
 <!-- Micro-transición de arranque -->
@@ -276,13 +276,14 @@
       </button>
     </nav>
     <div class="sidebar-footer">
-      <div class="sidebar-user-row">
+      <button type="button" class="sidebar-user-row" id="sidebarUserBtn" data-goto="profile" title="Ir a tu perfil" aria-label="Ir a tu perfil">
         <div class="avatar-lg"><span id="sidebarAvatar">G</span><span class="avatar-guardian-mini" id="sidebarGuardianMini">🦙</span></div>
         <div class="sidebar-user">
           <strong id="sidebarName">Usuario</strong>
           <span id="sidebarLevel" class="muted">Nivel 1</span>
         </div>
-      </div>
+        <span class="sidebar-user-chevron" aria-hidden="true">›</span>
+      </button>
       <div class="sidebar-actions">
         <button class="btn ghost" data-theme-toggle type="button" title="Cambiar a modo claro" aria-pressed="false"><span class="act-ico" data-theme-icon aria-hidden="true">☀️</span><span class="act-lbl" data-theme-label>Modo claro</span></button>
         <button class="btn ghost" data-replay-tour type="button" title="Ver el tutorial"><span class="act-ico" aria-hidden="true">❔</span><span class="act-lbl">Tutorial</span></button>

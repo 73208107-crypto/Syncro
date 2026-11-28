@@ -929,12 +929,12 @@ html[data-theme="light"] .sec-tut-spotlight {
 .sec-tut-link:hover { color: var(--text-primary); }
 
 html[data-theme="light"] .sec-tut {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(2, 132, 199, 0.42);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  background: rgba(255, 253, 249, 0.98);
+  border-color: rgba(5, 150, 105, 0.42);
+  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.2);
 }
-html[data-theme="light"] .sec-tut-dots span { background: rgba(15, 23, 42, 0.18); }
-html[data-theme="light"] .sec-tut-dots span.active { background: var(--cyan-600); }
+html[data-theme="light"] .sec-tut-dots span { background: rgba(28, 25, 23, 0.18); }
+html[data-theme="light"] .sec-tut-dots span.active { background: var(--emerald-500); }
 
 @media (max-width: 768px) {
   .sec-tut {
@@ -947,15 +947,15 @@ html[data-theme="light"] .sec-tut-dots span.active { background: var(--cyan-600)
 }
 
 html[data-theme="light"] .onb-diag-banner {
-  background: linear-gradient(135deg, rgba(2, 132, 199, 0.1), rgba(124, 58, 237, 0.1));
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(109, 40, 217, 0.08));
   color: var(--text-primary);
 }
 html[data-theme="light"] .option-grid .option {
-  background: #F8FAFC;
-  border-color: rgba(15, 23, 42, 0.1);
+  background: #F2EFE9;
+  border-color: rgba(28, 25, 23, 0.11);
   color: var(--text-primary);
 }
 html[data-theme="light"] .option-grid .option:has(input:checked) {
-  background: rgba(124, 58, 237, 0.12);
+  background: rgba(109, 40, 217, 0.11);
   border-color: var(--violet-500);
 }

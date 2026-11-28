@@ -63,6 +63,7 @@ function switchView(view, force = false) {
   }
   $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
   $$('.nav-item, .bn-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  $('#sidebarUserBtn')?.classList.toggle('active', view === 'profile');
 
   if (view === 'biome') {
     renderBiome();
