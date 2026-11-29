@@ -10,7 +10,6 @@ import { authService } from './services/authService.js';
 import { ecoService } from './services/ecoService.js';
 import { dbService } from './services/dbService.js';
 import { analyticsService } from './services/analyticsService.js';
-import { initChatbot } from './modules/chatbot.js';
 
 const APP_URL = 'app.html';
 const $ = (s, r = document) => r.querySelector(s);
@@ -562,6 +561,11 @@ scienceCounters.forEach((el) => sciObserver.observe(el));
       open(el.dataset.auth);
     })
   );
+  $$('[data-guest-trial]').forEach((el) =>
+    el.addEventListener('click', () => {
+      analyticsService.track('cta_click', { cta: 'guest_trial' });
+    })
+  );
   $('#authClose')?.addEventListener('click', close);
   overlay.addEventListener('mousedown', (e) => {
     if (e.target === overlay) close();
@@ -734,6 +738,5 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// ============ BOT n8n (chat de asistencia) ============
+// ============ TEMA CLARO / OSCURO ============
 initTheme();
-initChatbot({ surface: 'landing' });

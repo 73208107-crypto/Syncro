@@ -69,6 +69,7 @@ function switchView(view, force = false) {
     renderBiome();
     renderProgress();
   }
+  if (view === 'dashboard') renderGreeting();
   if (view === 'calendar') renderCalendar();
   if (view === 'profile') renderProfile();
 
@@ -77,13 +78,22 @@ function switchView(view, force = false) {
 }
 
 // ============ DASHBOARD ============
+function getTimeGreeting(now = new Date()) {
+  const h = now.getHours();
+  if (h >= 5 && h < 12) return '¡Buenos días';
+  if (h >= 12 && h < 19) return '¡Buenas tardes';
+  return '¡Buenas noches';
+}
+
+function renderGreeting() {
+  const sal = getTimeGreeting();
+  const first = (state.user.name || '').trim().split(' ')[0];
+  if ($('#greeting')) $('#greeting').textContent = first ? `${sal}, ${first}!` : `${sal}!`;
+}
+
 function renderDashboard() {
   const u = state.user;
-  const h = new Date().getHours();
-  const sal = h < 12 ? '¡Buenos días' : h < 19 ? '¡Buenas tardes' : '¡Buenas noches';
-  const first = (u.name || '').split(' ')[0];
-
-  if ($('#greeting')) $('#greeting').textContent = first ? `${sal}, ${first}!` : `${sal}!`;
+  renderGreeting();
   if ($('#sidebarName')) $('#sidebarName').textContent = u.name || 'Invitado';
   if ($('#sidebarLevel')) $('#sidebarLevel').textContent = `Nivel ${u.level}`;
   if ($('#sidebarAvatar')) $('#sidebarAvatar').textContent = (Array.from(u.name || '🌱')[0] || 'S').toUpperCase();
@@ -953,6 +963,10 @@ async function bootstrap() {
   renderMissions();
   renderBiome();
   renderProgress();
+  setInterval(renderGreeting, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) renderGreeting();
+  });
   initOnboarding();
   checkRescueModal();
   if (state.user.onboarded) setTimeout(() => showSectionTutorial('dashboard', { manual: false }), 450);

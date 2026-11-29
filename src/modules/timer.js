@@ -29,13 +29,15 @@ export const MODES = {
   noPerfection: { label: 'Avance sin perfección · 5 min (reloj oculto)', focus: 5 * 60, brk: 2 * 60, hideClock: true },
 };
 
+const BOX_BREATH_PHASES = [
+  { label: 'Inhala', hint: 'Inhala suavemente por la nariz' },
+  { label: 'Sostén', hint: 'Sostén el aire sin tensión' },
+  { label: 'Exhala', hint: 'Exhala despacio por la boca' },
+  { label: 'Pausa', hint: 'Descansa en calma antes del siguiente ciclo' },
+];
+
 const BREAK_GUIDES = {
-  breath: [
-    'Inhala suavemente por la nariz (4s)…',
-    'Sostén el aire sin tensión (4s)…',
-    'Exhala despacio por la boca (4s)…',
-    'Descansa en calma antes del siguiente ciclo (4s)…',
-  ],
+  breath: BOX_BREATH_PHASES.map((p) => `${p.hint} (4s)…`),
   twenty: [
     'Mira un punto lejano a más de 6 metros durante 20 segundos.',
     'Parpadea despacio para lubricar los ojos y relaja la mandíbula.',
@@ -49,6 +51,69 @@ const BREAK_GUIDES = {
     'Sacude las manos y relaja las muñecas.',
   ],
 };
+
+function createBoxBreathController({ circleId, phaseId, hintId, toggleId }) {
+  let timer = null;
+  let startedAt = 0;
+
+  const updateToggleLabel = (running) => {
+    const btn = $(toggleId);
+    if (btn) btn.textContent = running ? 'Pausar guía' : 'Reanudar guía';
+  };
+
+  const renderTick = () => {
+    const elapsedSec = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+    const phaseIdx = Math.floor(elapsedSec / 4) % BOX_BREATH_PHASES.length;
+    const secsLeft = 4 - (elapsedSec % 4);
+    const phase = BOX_BREATH_PHASES[phaseIdx];
+    const circle = $(circleId);
+    const phaseEl = $(phaseId);
+    const hintEl = $(hintId);
+    if (circle) circle.dataset.phase = String(phaseIdx);
+    if (phaseEl) phaseEl.textContent = `${phase.label} · ${secsLeft}s`;
+    if (hintEl) hintEl.textContent = phase.hint;
+  };
+
+  const start = () => {
+    clearInterval(timer);
+    startedAt = Date.now();
+    const circle = $(circleId);
+    if (circle) circle.dataset.phase = '3';
+    renderTick();
+    requestAnimationFrame(() => {
+      if (timer) renderTick();
+    });
+    timer = setInterval(renderTick, 1000);
+    updateToggleLabel(true);
+  };
+
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+    updateToggleLabel(false);
+  };
+
+  const toggle = () => {
+    if (timer) stop();
+    else start();
+  };
+
+  return { start, stop, toggle, isRunning: () => Boolean(timer) };
+}
+
+const modalBreath = createBoxBreathController({
+  circleId: '#modalBreathCircle',
+  phaseId: '#modalBreathPhase',
+  hintId: '#modalBreathHint',
+  toggleId: '#modalBreathToggle',
+});
+
+const pauseBreath = createBoxBreathController({
+  circleId: '#pauseBreathCircle',
+  phaseId: '#pauseBreathPhase',
+  hintId: '#pauseBreathHint',
+  toggleId: '#pauseBreathToggle',
+});
 
 // ============ MOTOR DE AUDIO (WebAudio procedural sin descargas) ============
 export const Sound = {
@@ -332,6 +397,8 @@ export function renderTimer() {
 
 export function startTimer() {
   if (T.running) return;
+  pauseBreath.stop();
+  $('#pauseBreathCard')?.classList.add('hidden');
   T.running = true;
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('syncro:focus-started'));
@@ -351,7 +418,7 @@ export function startTimer() {
   renderTimer();
 }
 
-export function pauseTimer() {
+export function pauseTimer({ showBreath = false } = {}) {
   if (!T.running) return;
   T.running = false;
   clearInterval(T.interval);
@@ -360,10 +427,16 @@ export function pauseTimer() {
   T.endAt = null;
   Sound.stop();
   renderTimer();
+  if (showBreath) {
+    $('#pauseBreathCard')?.classList.remove('hidden');
+    pauseBreath.start();
+  }
 }
 
 function resetTimer() {
   pauseTimer();
+  pauseBreath.stop();
+  $('#pauseBreathCard')?.classList.add('hidden');
   exitFullscreen();
   updateTimerDuration();
 }
@@ -440,8 +513,17 @@ function startGuidedBreak() {
     const lines = BREAK_GUIDES[T.breakKind] || BREAK_GUIDES.breath;
     const textEl = $('#guidedText');
     const circle = $('#breathCircle');
-    const phaseIdx = Math.floor(((m.brk - left) / 4) % lines.length);
-    if (textEl) textEl.textContent = lines[phaseIdx];
+    const elapsed = Math.max(0, m.brk - left);
+    const phaseIdx = Math.floor(elapsed / 4) % lines.length;
+    if (textEl) {
+      if (T.breakKind === 'breath') {
+        const phase = BOX_BREATH_PHASES[phaseIdx];
+        const secsLeft = 4 - (elapsed % 4);
+        textEl.textContent = `${phase.label} · ${secsLeft}s — ${phase.hint}`;
+      } else {
+        textEl.textContent = lines[phaseIdx];
+      }
+    }
     if (circle) circle.dataset.phase = String(phaseIdx);
     if (left <= 0) endGuidedBreak();
   };
@@ -496,6 +578,7 @@ export function triggerExitAlert(reason = 'Cambio de pestaña o ventana') {
   state.daily.distractions += 1;
   saveState();
   openOverlay(modal);
+  modalBreath.start();
   Sound.alarm();
   document.title = '⏸ En pausa · SYNCRO';
   if (document.hidden) {
@@ -512,7 +595,13 @@ export function initTimerModule({ onComplete, onSwitchView }) {
   callbacks = { onComplete, onSwitchView };
 
   // Controles del temporizador
-  $('#startPauseBtn')?.addEventListener('click', () => (T.running ? pauseTimer() : startTimer()));
+  $('#startPauseBtn')?.addEventListener('click', () => (T.running ? pauseTimer({ showBreath: true }) : startTimer()));
+  $('#modalBreathToggle')?.addEventListener('click', () => modalBreath.toggle());
+  $('#pauseBreathToggle')?.addEventListener('click', () => pauseBreath.toggle());
+  $('#pauseBreathClose')?.addEventListener('click', () => {
+    pauseBreath.stop();
+    $('#pauseBreathCard')?.classList.add('hidden');
+  });
   $('#resetBtn')?.addEventListener('click', resetTimer);
   $('#addFiveBtn')?.addEventListener('click', () => {
     T.duration += 5 * 60;
@@ -640,6 +729,7 @@ export function initTimerModule({ onComplete, onSwitchView }) {
   });
 
   $('#stayFocused')?.addEventListener('click', () => {
+    modalBreath.stop();
     closeOverlay($('#blockModal'));
     document.title = BASE_TITLE;
     pendingView = null;
@@ -649,6 +739,7 @@ export function initTimerModule({ onComplete, onSwitchView }) {
   });
 
   $('#leaveAnyway')?.addEventListener('click', () => {
+    modalBreath.stop();
     closeOverlay($('#blockModal'));
     document.title = BASE_TITLE;
     pauseTimer();

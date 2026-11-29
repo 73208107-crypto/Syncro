@@ -209,12 +209,21 @@ html[data-theme="light"] .avatar-guardian-mini {
 html[data-theme="light"] .card,
 html[data-theme="light"] .modal,
 html[data-theme="light"] .modal-box,
+html[data-theme="light"] .emergency-modal,
 html[data-theme="light"] .metric-card,
 html[data-theme="light"] .toast-single {
   background: #FFFDF9;
   color: var(--text-primary);
   border-color: var(--border-subtle);
   box-shadow: var(--shadow-card);
+}
+html[data-theme="light"] .emergency-title {
+  color: var(--text-primary);
+}
+html[data-theme="light"] .risk-box,
+html[data-theme="light"] .pause-breath-box {
+  background: #F2EFE9;
+  border-color: var(--border-subtle);
 }
 html[data-theme="light"] .modal-backdrop,
 html[data-theme="light"] .overlay {

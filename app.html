@@ -100,6 +100,15 @@
         </div>
       </div>
     </div>
+    <div class="pause-breath-box" id="modalBreathBox">
+      <div class="pause-breath-orb" id="modalBreathCircle" data-phase="0" aria-hidden="true"></div>
+      <div class="pause-breath-info">
+        <div class="pause-breath-kicker">Respiración 4×4×4×4</div>
+        <strong id="modalBreathPhase">Inhala · 4s</strong>
+        <span id="modalBreathHint">Inhala suavemente por la nariz</span>
+      </div>
+      <button type="button" class="btn ghost sm" id="modalBreathToggle">Pausar guía</button>
+    </div>
     <div class="risk-metrics-grid">
       <div class="risk-box"><strong id="alertReward">+25 XP</strong><span>En curso</span></div>
       <div class="risk-box"><strong id="alertDropsReward">+5 💧</strong><span>Gotas</span></div>
@@ -269,11 +278,6 @@
         <span>Santuario</span>
         <span class="nav-lock-badge" aria-hidden="true" title="Bloqueado durante el enfoque">🔒</span>
       </button>
-      <button type="button" class="nav-item" data-view="profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
-        <span>Perfil</span>
-        <span class="nav-lock-badge" aria-hidden="true" title="Bloqueado durante el enfoque">🔒</span>
-      </button>
     </nav>
     <div class="sidebar-footer">
       <button type="button" class="sidebar-user-row" id="sidebarUserBtn" data-goto="profile" title="Ir a tu perfil" aria-label="Ir a tu perfil">
@@ -282,6 +286,7 @@
           <strong id="sidebarName">Usuario</strong>
           <span id="sidebarLevel" class="muted">Nivel 1</span>
         </div>
+        <span class="nav-lock-badge" aria-hidden="true" title="Bloqueado durante el enfoque">🔒</span>
         <span class="sidebar-user-chevron" aria-hidden="true">›</span>
       </button>
       <div class="sidebar-actions">
@@ -497,6 +502,18 @@
           <button type="button" class="btn secondary" id="startPauseBtn">Iniciar</button>
           <button type="button" class="btn ghost" id="resetBtn">Reiniciar</button>
           <button type="button" class="btn ghost" id="addFiveBtn">+5 min</button>
+        </div>
+        <div class="pause-breath-box pause-breath-inline hidden" id="pauseBreathCard">
+          <div class="pause-breath-orb" id="pauseBreathCircle" data-phase="0" aria-hidden="true"></div>
+          <div class="pause-breath-info">
+            <div class="pause-breath-kicker">Pausa · Respiración 4×4×4×4</div>
+            <strong id="pauseBreathPhase">Inhala · 4s</strong>
+            <span id="pauseBreathHint">Inhala suavemente por la nariz</span>
+          </div>
+          <div class="pause-breath-actions">
+            <button type="button" class="btn ghost sm" id="pauseBreathToggle">Pausar guía</button>
+            <button type="button" class="icon-btn" id="pauseBreathClose" aria-label="Ocultar guía" title="Ocultar guía">✕</button>
+          </div>
         </div>
       </div>
 

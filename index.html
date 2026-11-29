@@ -26,7 +26,6 @@
 <script>(function(){try{var t=localStorage.getItem('syncro_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();</script>
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/landing.css" />
-<link rel="stylesheet" href="css/chatbot.css" />
 </head>
 <body id="top">
 
@@ -751,7 +750,10 @@
         <li><span>🛡️</span><div><strong>Enfoque protegido</strong>Pomodoro adaptativo y Escudo de Pestaña.</div></li>
         <li><span>🌳</span><div><strong>Impacto verificable</strong>Tu bioma crece y suma a conservación real.</div></li>
       </ul>
-      <p class="auth-side-note">Gratis, sin tarjeta. Tus datos emocionales son privados y cifrados.<br><a href="app.html" style="color:var(--cyan-400);font-weight:600;display:inline-block;margin-top:8px;">Entrar en modo prueba sin registro →</a></p>
+      <div class="auth-side-note">
+        <p style="margin:0 0 10px;">Gratis, sin tarjeta. Tus datos emocionales son privados y cifrados.</p>
+        <a href="app.html" class="btn-guest-trial btn-guest-side" data-guest-trial>🌱 Probar gratis sin registro →</a>
+      </div>
     </aside>
 
     <div class="auth-main">
@@ -894,6 +896,9 @@
           <p class="auth-hint" style="text-align:center;">Al crear tu cuenta aceptas los <a href="terminos.html" target="_blank" rel="noopener">Términos de uso</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
         </form>
         <p class="auth-switch">¿Ya tienes cuenta? <button type="button" class="auth-link" data-tab="login">Inicia sesión</button></p>
+        <div class="auth-divider">o explora primero</div>
+        <a href="app.html" class="btn-guest-trial" data-guest-trial>🌱 Probar gratis sin registro →</a>
+        <p class="auth-hint" style="text-align:center;">Sin tarjeta · tus datos se guardan en este dispositivo</p>
       </section>
 
       <!-- INICIAR SESIÓN -->
@@ -924,6 +929,9 @@
           <button type="submit" class="btn btn-primary auth-submit" id="loginSubmit">Entrar</button>
         </form>
         <p class="auth-switch">¿Primera vez aquí? <button type="button" class="auth-link" data-tab="signup">Crea tu cuenta gratis</button></p>
+        <div class="auth-divider">o explora primero</div>
+        <a href="app.html" class="btn-guest-trial" data-guest-trial>🌱 Probar gratis sin registro →</a>
+        <p class="auth-hint" style="text-align:center;">Sin tarjeta · tus datos se guardan en este dispositivo</p>
       </section>
 
       <!-- CARGANDO -->

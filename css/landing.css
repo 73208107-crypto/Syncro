@@ -1602,6 +1602,24 @@ body.auth-open { overflow: hidden; }
 .auth-switch { font-size: 13px; color: var(--text-secondary); text-align: center; margin: 0; }
 .auth-link { background: none; border: 0; padding: 0; color: var(--cyan-400); font-weight: 700; font-size: inherit; text-decoration: underline; }
 
+.btn-guest-trial {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(34, 211, 238, 0.12));
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  color: var(--emerald-400); font-size: 14px; font-weight: 700;
+  text-decoration: none; text-align: center;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.btn-guest-trial:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.2));
+  border-color: var(--emerald-400);
+  color: var(--white);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);
+}
+.btn-guest-side { min-height: 40px; font-size: 13px; }
+
 .g-account {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
   padding: 12px 14px; border-radius: 12px; background: var(--navy-900);
@@ -2634,4 +2652,15 @@ html[data-theme="light"] .btn-secondary:hover {
   background: rgba(5, 150, 105, 0.1);
   color: var(--text-primary);
   border-color: var(--emerald-500);
+}
+html[data-theme="light"] .btn-guest-trial {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.11), rgba(14, 116, 144, 0.09));
+  border-color: rgba(5, 150, 105, 0.5);
+  color: #047857;
+}
+html[data-theme="light"] .btn-guest-trial:hover {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.18), rgba(14, 116, 144, 0.15));
+  border-color: #059669;
+  color: #065F46;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.16);
 }

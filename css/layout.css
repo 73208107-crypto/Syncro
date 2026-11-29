@@ -85,7 +85,8 @@
       opacity: 0;
       transition: opacity 0.2s;
     }
-    body.focus-running .nav-item:not([data-view="focus"]) .nav-lock-badge {
+    body.focus-running .nav-item:not([data-view="focus"]) .nav-lock-badge,
+    body.focus-running .sidebar-user-row .nav-lock-badge {
       opacity: 0.85;
     }
 
@@ -98,6 +99,7 @@
       border-top: 1px solid var(--border-subtle);
     }
     .sidebar-user-row {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -111,6 +113,16 @@
       text-align: left;
       cursor: pointer;
       transition: all 0.15s ease;
+    }
+    .sidebar-user-row .nav-lock-badge {
+      display: none;
+      margin-left: 0;
+    }
+    body.focus-running .sidebar-user-row .nav-lock-badge {
+      display: inline-flex;
+    }
+    body.focus-running .sidebar-user-row .sidebar-user-chevron {
+      display: none;
     }
     .sidebar-user-row:hover {
       border-color: var(--cyan-400);
