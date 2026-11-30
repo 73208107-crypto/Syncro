@@ -71,6 +71,16 @@
       box-shadow: none;
       opacity: 0.9;
     }
+    html[data-theme="light"] .btn.eco,
+    html[data-theme="light"] .btn.eco:hover {
+      color: #FFFFFF;
+    }
+    html[data-theme="light"] .btn.eco:disabled {
+      background: rgba(5, 150, 105, 0.11);
+      border-color: rgba(5, 150, 105, 0.32);
+      color: #065F46;
+      opacity: 1;
+    }
     .btn.danger {
       background: rgba(239, 68, 68, 0.16);
       border-color: var(--coral-500);

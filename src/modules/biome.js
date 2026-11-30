@@ -23,11 +23,48 @@ const FAUNA_FICHAS = [
 ];
 
 const STAGES = [
-  { at: 0, label: 'Semilla', icon: '🌱' },
-  { at: 60, label: 'Brote', icon: '🌿' },
-  { at: 140, label: 'Floración', icon: '🌺' },
-  { at: 240, label: 'Santuario vivo', icon: '🏔️' },
+  { id: 'semilla', at: 0, label: 'Semilla' },
+  { id: 'brote', at: 60, label: 'Brote' },
+  { id: 'floracion', at: 140, label: 'Floración' },
+  { id: 'santuario', at: 240, label: 'Santuario vivo' },
 ];
+
+function getStageSvg(stageId) {
+  if (stageId === 'semilla') {
+    return `<svg viewBox="0 0 32 32" class="bl-stage-svg" aria-hidden="true">
+      <ellipse cx="16" cy="27" rx="8" ry="2.2" fill="rgba(16,185,129,0.28)"/>
+      <path d="M16 26 Q16 18 16 12" stroke="#22C55E" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M16 17 Q9 13 8 8 Q14 9 16 15" fill="#4ADE80"/>
+      <path d="M16 15 Q23 11 24 7 Q18 8 16 14" fill="#22C55E"/>
+      <circle cx="21.5" cy="10.5" r="1.5" fill="#BAE6FD"/>
+    </svg>`;
+  }
+  if (stageId === 'brote') {
+    return `<svg viewBox="0 0 32 32" class="bl-stage-svg" aria-hidden="true">
+      <ellipse cx="16" cy="27" rx="9" ry="2.2" fill="rgba(16,185,129,0.28)"/>
+      <path d="M16 26 Q15 17 17 9" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M16 20 Q9 16 8 11 Q14 12 16 18" fill="#22C55E"/>
+      <path d="M16 17 Q23 14 25 9 Q18 10 16 15" fill="#14B8A6"/>
+      <circle cx="17" cy="9.5" r="4" fill="#4ADE80" opacity="0.85"/>
+    </svg>`;
+  }
+  if (stageId === 'floracion') {
+    return `<svg viewBox="0 0 32 32" class="bl-stage-svg" aria-hidden="true">
+      <path d="M16 27 Q16 19 16 10" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="11.5" cy="21" rx="4" ry="2" transform="rotate(-24 11.5 21)" fill="#22C55E"/>
+      <ellipse cx="20.5" cy="21" rx="4" ry="2" transform="rotate(24 20.5 21)" fill="#16A34A"/>
+      <path d="M16 8 L10 18 Q16 22 22 18 Z" fill="#F43F5E"/>
+      <path d="M13.5 17 Q16 22.5 18.5 17" fill="#FDE047"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 32 32" class="bl-stage-svg" aria-hidden="true">
+    <path d="M3 25 L11 11 L17 19 L22 9 L29 25 Z" fill="#475569"/>
+    <path d="M11 11 L8.5 15.5 L11 14.5 L13.5 15.5 Z M22 9 L19 14 L22 13 L25 14 Z" fill="#F8FAFC"/>
+    <circle cx="16" cy="22" r="5" fill="#16A34A"/>
+    <circle cx="11" cy="23.5" r="3.8" fill="#22C55E"/>
+    <circle cx="21" cy="23.5" r="3.8" fill="#15803D"/>
+  </svg>`;
+}
 
 const TIME_MODES = [
   { id: 'auto', label: 'Automático' },
@@ -360,7 +397,44 @@ export function unlockedSpeciesCount() {
   return Math.min(7, count);
 }
 
-/* ---------------- Lluvia animada y partículas ---------------- */
+function unlockedFloraZoneCount(earth) {
+  let count = 1;
+  if (earth >= 40) count += 1;
+  if (earth >= 100) count += 1;
+  return count;
+}
+
+function unlockedFaunaZoneCount(earth) {
+  const primary = (state.profile && state.profile.guardian) || 'alpaca';
+  let count = 1; // Alpaca / guardián base siempre activo
+  if (state.stats.blocks >= 3 || primary === 'vicuna') count += 1;
+  if (unlockedSpeciesCount() >= 4 || earth >= 160 || primary === 'oso') count += 1;
+  if (state.user.streak >= 7 || earth >= 260 || primary === 'condor') count += 1;
+  return Math.min(4, count);
+}
+
+/* ---------------- Lluvia animada y partículas estacionales ---------------- */
+function renderSeasonParticles(seasonId) {
+  const container = $('#blSeasonParticles');
+  if (!container || container.dataset.season === seasonId) return;
+  container.dataset.season = seasonId;
+
+  const count = 12;
+  const spans = [];
+  for (let i = 0; i < count; i += 1) {
+    const left = (5 + ((i * 8.3 + (i % 3) * 4) % 90)).toFixed(1);
+    const top = (6 + ((i * 13.7) % 62)).toFixed(1);
+    const delay = ((i * 0.65) % 4.2).toFixed(2);
+    const dur = (5.2 + (i % 4) * 1.1).toFixed(2);
+    const size = (0.85 + (i % 3) * 0.22).toFixed(2);
+    const variant = i % 2;
+    spans.push(
+      `<span class="bl-sp v${variant}" style="left:${left}%;top:${top}%;--sp-delay:-${delay}s;--sp-dur:${dur}s;--sp-scale:${size}"></span>`
+    );
+  }
+  container.innerHTML = spans.join('');
+}
+
 function spawnRainAnimation() {
   const rainEl = $('#blRain');
   const scene = $('#blScene');
@@ -441,7 +515,9 @@ function showAnimalReaction(btn, animalKey) {
 
 /* ---------------- Render principal de la escena ---------------- */
 export function renderBiomeScene(overrideEarth = null) {
-  const earth = overrideEarth !== null ? overrideEarth : state.biome.earth || 0;
+  const realEarth = state.biome.earth || 0;
+  const earth = overrideEarth !== null ? overrideEarth : realEarth;
+  const isPreview = overrideEarth !== null && overrideEarth !== realEarth;
   const scene = $('#blScene');
   const plantsEl = $('#blPlants');
   const faunaEl = $('#blFauna');
@@ -457,6 +533,7 @@ export function renderBiomeScene(overrideEarth = null) {
     scene.dataset.time = timeOfDay.id;
     scene.classList.toggle('lush', earth >= 140);
   }
+  renderSeasonParticles(season.id);
 
   // Sincronizar también la miniatura del Dashboard
   const dashPreview = $('#dashBiomePreview');
@@ -485,9 +562,14 @@ export function renderBiomeScene(overrideEarth = null) {
     condorEl.classList.toggle('on', unlockedCondor);
     condorEl.classList.toggle('locked', !unlockedCondor);
   }
+  const condorDaysLeft = Math.max(0, 7 - state.user.streak);
   if ($('#condorHint')) {
     $('#condorHint').textContent =
-      state.user.streak >= 7 ? '¡Desbloqueado!' : `Te faltan ${Math.max(0, 7 - state.user.streak)} días.`;
+      state.user.streak >= 7 ? '¡Desbloqueado!' : `Te faltan ${condorDaysLeft} días.`;
+  }
+  if ($('#condorSummaryHint')) {
+    $('#condorSummaryHint').textContent =
+      state.user.streak >= 7 ? 'Cóndor activo' : `Cóndor: faltan ${condorDaysLeft} d`;
   }
 
   // Flora distribuida orgánicamente por etapas y profundidad
@@ -542,32 +624,61 @@ export function renderBiomeScene(overrideEarth = null) {
   }
 
   const range = $('#growthRange');
-  if (range && overrideEarth === null) range.value = String(Math.min(320, earth));
+  const clampedEarth = Math.min(320, earth);
+  if (range && Number(range.value) !== clampedEarth) range.value = String(clampedEarth);
   if ($('#growthLabel')) $('#growthLabel').textContent = `${earth} puntos Tierra`;
+  if ($('#realEarthBadge')) $('#realEarthBadge').textContent = `${realEarth} pts reales`;
+  $('#previewModeTag')?.classList.toggle('hidden', !isPreview);
+  $('#growthResetBtn')?.classList.toggle('hidden', !isPreview);
 
-  // Tarjetas de etapas (.bl-stage) usando el diseño real del CSS
+  // Stepper conectado de etapas (.bl-stages) con íconos SVG
   const stagesEl = $('#blStages');
   if (stagesEl) {
     let currentIdx = 0;
     STAGES.forEach((st, i) => {
       if (earth >= st.at) currentIdx = i;
     });
-    stagesEl.innerHTML = STAGES.map((st, i) => {
-      const reached = earth >= st.at;
-      const isCurrent = i === currentIdx;
-      return `
-        <div class="bl-stage ${reached ? 'reached' : ''} ${isCurrent ? 'current' : ''}">
-          <span class="em">${st.icon}</span>
-          <strong>${st.label}</strong>
-          <small>${st.at} pts</small>
-        </div>`;
-    }).join('');
+    let stepperPct = 0;
+    if (earth >= STAGES[STAGES.length - 1].at) {
+      stepperPct = 100;
+    } else {
+      for (let i = 0; i < STAGES.length - 1; i += 1) {
+        if (earth >= STAGES[i].at && earth < STAGES[i + 1].at) {
+          const seg = (earth - STAGES[i].at) / (STAGES[i + 1].at - STAGES[i].at);
+          stepperPct = ((i + seg) / (STAGES.length - 1)) * 100;
+          break;
+        }
+      }
+    }
+    stagesEl.style.setProperty('--stepper-pct', `${stepperPct.toFixed(1)}%`);
+    stagesEl.innerHTML = `
+      <div class="bl-stages-track" aria-hidden="true"><div class="bl-stages-fill"></div></div>
+      ${STAGES.map((st, i) => {
+        const reached = earth >= st.at;
+        const isCurrent = i === currentIdx;
+        return `
+          <button type="button" class="bl-stage ${reached ? 'reached' : ''} ${isCurrent ? 'current' : ''}" data-stage-at="${st.at}" title="Previsualizar etapa ${st.label} (${st.at} pts)">
+            <span class="bl-stage-node">${getStageSvg(st.id)}</span>
+            <strong>${st.label}</strong>
+            <small>${st.at} pts</small>
+          </button>`;
+      }).join('')}
+    `;
+  }
+
+  // Badges de progreso real en tarjetas de zona
+  if ($('#zoneFloraBadge')) {
+    $('#zoneFloraBadge').textContent = `${unlockedFloraZoneCount(realEarth)} / 3 especies descubiertas`;
+  }
+  if ($('#zoneFaunaBadge')) {
+    $('#zoneFaunaBadge').textContent = `${unlockedFaunaZoneCount(realEarth)} / 4 guardianes activos`;
   }
 }
 
 export async function renderBiome({ onAfterWater = () => {} } = {}) {
   renderBiomeScene();
-  if ($('#biomeDrops')) $('#biomeDrops').textContent = state.biome.drops;
+  const drops = state.biome.drops || 0;
+  if ($('#biomeDrops')) $('#biomeDrops').textContent = drops;
   if ($('#biomeEarth')) $('#biomeEarth').textContent = state.biome.earth;
   if ($('#biomeSpecies')) $('#biomeSpecies').textContent = `${unlockedSpeciesCount()} / 7`;
   if ($('#biomeStreak')) $('#biomeStreak').textContent = state.user.streak;
@@ -576,14 +687,29 @@ export async function renderBiome({ onAfterWater = () => {} } = {}) {
   if ($('#biomeFill')) $('#biomeFill').style.width = `${pct}%`;
 
   const waterBtn = $('#waterBiomeBtn');
-  if (waterBtn) waterBtn.disabled = (state.biome.drops || 0) < 20;
+  if (waterBtn) {
+    waterBtn.disabled = drops < 20;
+    waterBtn.textContent = drops >= 20 ? '💧 Regar santuario (-20 💧)' : `💧 Regar (${drops} / 20 💧)`;
+  }
+  if ($('#waterStatusText')) {
+    const missing = Math.max(0, 20 - drops);
+    $('#waterStatusText').textContent =
+      drops >= 20
+        ? `Listo para regar · Tienes ${drops} 💧 (+25 pts Tierra)`
+        : `Te faltan ${missing} 💧 (${drops} / 20 💧 para el próximo riego)`;
+  }
+  if ($('#waterDropFill')) {
+    $('#waterDropFill').style.width = `${Math.min(100, Math.round((drops / 20) * 100))}%`;
+  }
 
   // Sincronizar barra de reto colectivo con ecoService
   const metrics = await ecoService.fetchImpactMetrics();
   const hours = Math.max(metrics.verifiedHours, state.biome.collectiveHours || 0);
   const goal = metrics.challengeGoalHours || 150;
+  const collectivePct = Math.min(100, Math.round((hours / goal) * 100));
   if ($('#collectiveText')) $('#collectiveText').textContent = `${hours.toFixed(1)} / ${goal} h`;
-  if ($('#collectiveFill')) $('#collectiveFill').style.width = `${Math.min(100, Math.round((hours / goal) * 100))}%`;
+  if ($('#collectiveFill')) $('#collectiveFill').style.width = `${collectivePct}%`;
+  if ($('#zoneEcoBadge')) $('#zoneEcoBadge').textContent = `${collectivePct}% del reto (${hours.toFixed(1)} / ${goal} h)`;
 }
 
 export function initBiomeModule({ onWatered = () => {} } = {}) {
@@ -627,7 +753,33 @@ export function initBiomeModule({ onWatered = () => {} } = {}) {
   });
 
   $('#growthRange')?.addEventListener('input', (e) => {
+    if (growthAnim) {
+      clearInterval(growthAnim);
+      growthAnim = null;
+      if ($('#growthPlay')) $('#growthPlay').textContent = '▶ Ver crecimiento';
+    }
     renderBiomeScene(Number(e.target.value));
+  });
+
+  $('#growthResetBtn')?.addEventListener('click', () => {
+    if (growthAnim) {
+      clearInterval(growthAnim);
+      growthAnim = null;
+      if ($('#growthPlay')) $('#growthPlay').textContent = '▶ Ver crecimiento';
+    }
+    renderBiomeScene();
+  });
+
+  $('#blStages')?.addEventListener('click', (e) => {
+    const stageBtn = e.target.closest('.bl-stage[data-stage-at]');
+    if (!stageBtn) return;
+    if (growthAnim) {
+      clearInterval(growthAnim);
+      growthAnim = null;
+      if ($('#growthPlay')) $('#growthPlay').textContent = '▶ Ver crecimiento';
+    }
+    const targetPts = Number(stageBtn.dataset.stageAt || 0);
+    renderBiomeScene(targetPts);
   });
 
   $('#growthPlay')?.addEventListener('click', () => {

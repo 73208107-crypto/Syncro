@@ -652,6 +652,19 @@
                   <stop offset="0%" stop-color="var(--water1)"/>
                   <stop offset="100%" stop-color="var(--water2)"/>
                 </linearGradient>
+                <radialGradient id="blWaterSunGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.82"/>
+                  <stop offset="45%" stop-color="#FDE047" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="blWaterMoonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.72"/>
+                  <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                </radialGradient>
+                <clipPath id="blLagoonClip">
+                  <ellipse cx="628" cy="306" rx="140" ry="25"/>
+                </clipPath>
                 <linearGradient id="blRainbowGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#F43F5E"/>
                   <stop offset="20%" stop-color="#F59E0B"/>
@@ -723,23 +736,77 @@
 
               <!-- Capa 3: Laderas y andenes andinos -->
               <path d="M-20 272 Q155 214 335 250 T670 236 T820 254 L820 340 L-20 340 Z" fill="var(--h2)"/>
-              <path d="M36 254 Q145 236 260 252 M56 268 Q160 252 270 266" stroke="rgba(255,255,255,0.12)" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <g class="bl-andenes" fill="none" stroke-linecap="round">
+                <path d="M22 252 Q128 228 248 248" stroke="rgba(15, 23, 42, 0.22)" stroke-width="3.2"/>
+                <path d="M22 250 Q128 226 248 246" stroke="rgba(255, 255, 255, 0.2)" stroke-width="1.3"/>
+                <path d="M44 267 Q152 244 276 263" stroke="rgba(15, 23, 42, 0.2)" stroke-width="3"/>
+                <path d="M44 265 Q152 242 276 261" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1.2"/>
+                <path d="M518 248 Q626 232 742 249" stroke="rgba(15, 23, 42, 0.18)" stroke-width="2.6"/>
+                <path d="M518 246 Q626 230 742 247" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.1"/>
+              </g>
 
-              <!-- Capa 4: Valle y laguna altoandina (Cocha) -->
+              <!-- Capa 4: Valle, sendero y laguna altoandina (Cocha) -->
               <path d="M-20 282 Q210 254 440 276 T820 268 L820 340 L-20 340 Z" fill="var(--h3)"/>
+              <!-- Sendero serrano hacia la cocha -->
+              <path d="M120 338 Q220 310 326 306 Q430 302 508 307 Q430 318 332 321 Q238 326 168 340 Z" fill="#D6C7A9" opacity="0.46"/>
+              <path d="M148 338 Q236 314 334 311 Q420 308 492 311" stroke="rgba(254, 243, 199, 0.35)" stroke-width="1.5" stroke-dasharray="6 8" fill="none" stroke-linecap="round"/>
+
+              <!-- Orilla suave de la cocha -->
+              <ellipse cx="628" cy="307" rx="147" ry="29" fill="rgba(15, 23, 42, 0.16)"/>
               <ellipse cx="628" cy="306" rx="142" ry="26" fill="url(#blLagoonGrad)"/>
+              <!-- Reflejos de sol y luna sobre la laguna -->
+              <g clip-path="url(#blLagoonClip)">
+                <g class="bl-water-sun-reflect">
+                  <ellipse cx="654" cy="302" rx="46" ry="18" fill="url(#blWaterSunGlow)"/>
+                  <path d="M626 296 H680 M614 303 H692 M622 310 H682 M636 317 H668" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" opacity="0.68"/>
+                </g>
+                <g class="bl-water-moon-reflect">
+                  <ellipse cx="652" cy="303" rx="40" ry="16" fill="url(#blWaterMoonGlow)"/>
+                  <path d="M630 297 H672 M620 304 H682 M628 312 H674 M640 318 H664" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+                </g>
+              </g>
               <path d="M548 302 L614 302 M586 312 L668 312 M632 296 L696 296" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-linecap="round" class="bl-water-shimmer"/>
               <!-- Ondas al regar -->
               <ellipse cx="628" cy="306" rx="28" ry="6" fill="none" stroke="#BAE6FD" stroke-width="2" class="bl-ripple r1"/>
               <ellipse cx="628" cy="306" rx="54" ry="11" fill="none" stroke="#E0F2FE" stroke-width="1.6" class="bl-ripple r2"/>
 
+              <!-- Totoras / juncos en la orilla -->
+              <g stroke="#3F6212" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.82">
+                <path d="M492 308 Q489 294 486 286 M496 309 Q497 293 500 285 M501 310 Q506 296 509 289"/>
+                <path d="M754 304 Q751 290 748 283 M759 305 Q761 291 765 284"/>
+              </g>
+
               <!-- Suelo frontal -->
               <path d="M-20 306 Q190 282 415 314 Q530 330 690 326 L820 318 L820 340 L-20 340 Z" fill="var(--gr)"/>
+
+              <!-- Detalles base del valle: piedras andinas y vegetación sutil desde el día 0 -->
+              <g class="bl-valley-details" aria-hidden="true">
+                <!-- Piedras andinas con faceta clara/oscura -->
+                <path d="M34 328 Q36 313 52 312 Q66 313 70 328 Z" fill="#64748B"/>
+                <path d="M40 327 Q44 316 53 315 Q57 320 56 327 Z" fill="#94A3B8" opacity="0.55"/>
+                <path d="M64 331 Q66 322 76 321 Q84 322 86 331 Z" fill="#475569"/>
+                <path d="M388 326 Q392 316 404 315 Q416 317 418 326 Z" fill="#64748B"/>
+                <path d="M393 325 Q397 318 404 318 Q407 321 406 325 Z" fill="#94A3B8" opacity="0.5"/>
+                <path d="M726 331 Q730 318 746 317 Q760 319 764 331 Z" fill="#475569"/>
+                <path d="M733 330 Q737 321 747 320 Q751 324 750 330 Z" fill="#94A3B8" opacity="0.45"/>
+                <!-- Guijarros del sendero y orilla -->
+                <ellipse cx="484" cy="316" rx="6" ry="3" fill="#64748B" opacity="0.8"/>
+                <ellipse cx="496" cy="319" rx="4" ry="2.2" fill="#94A3B8" opacity="0.75"/>
+                <ellipse cx="268" cy="322" rx="4.5" ry="2.2" fill="#94A3B8" opacity="0.55"/>
+                <!-- Matas sutiles de pasto e ichu ambiental -->
+                <g stroke="#4ADE80" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.55">
+                  <path d="M96 324 Q92 315 88 311 M98 324 Q98 313 99 309 M101 324 Q105 316 108 312"/>
+                  <path d="M292 328 Q289 320 286 316 M295 328 Q296 319 298 315 M298 328 Q302 321 305 318"/>
+                  <path d="M446 332 Q443 323 440 319 M449 332 Q451 322 453 318 M452 332 Q456 325 459 321"/>
+                  <path d="M688 334 Q685 326 682 322 M691 334 Q692 325 695 321"/>
+                </g>
+              </g>
             </svg>
 
             <button type="button" class="bl-condor locked" id="blCondor" aria-label="Cóndor andino" title="Toca para saludar al Cóndor"></button>
             <div class="bl-plants" id="blPlants"></div>
             <div class="bl-fauna" id="blFauna"></div>
+            <div class="bl-season-particles" id="blSeasonParticles" aria-hidden="true"></div>
             <div class="bl-fireflies" aria-hidden="true">
               <span style="left:16%;bottom:24%;--ff-d:0s"></span>
               <span style="left:29%;bottom:36%;--ff-d:1.2s"></span>
@@ -757,18 +824,58 @@
           </div>
           <p class="bl-caption" id="blCaption"></p>
           <div class="bl-controls">
-            <button type="button" class="btn ghost sm" id="growthPlay">▶ Ver crecimiento</button>
-            <button type="button" class="btn eco sm" id="waterBiomeBtn">💧 Regar (-20 💧)</button>
-            <input type="range" id="growthRange" min="0" max="320" value="0" aria-label="Línea de crecimiento del santuario" />
-            <span class="muted small" id="growthLabel">0 puntos Tierra</span>
+            <div class="bl-water-bar">
+              <div class="bl-water-main">
+                <button type="button" class="btn eco" id="waterBiomeBtn">💧 Regar (-20 💧)</button>
+                <div class="bl-water-progress-wrap">
+                  <div class="bl-water-status" id="waterStatusText">0 / 20 💧 para el próximo riego</div>
+                  <div class="bl-water-meter" aria-hidden="true">
+                    <div class="bl-water-meter-fill" id="waterDropFill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+              <span class="pill emerald bl-real-earth-pill" id="realEarthBadge">0 pts reales</span>
+            </div>
+            <div class="bl-preview-bar">
+              <div class="bl-preview-head">
+                <span class="bl-preview-title">Explorar etapas del santuario</span>
+                <div class="bl-preview-meta">
+                  <span class="muted small" id="growthLabel">0 puntos Tierra</span>
+                  <span class="bl-preview-tag hidden" id="previewModeTag">Vista previa</span>
+                </div>
+              </div>
+              <div class="bl-preview-row">
+                <button type="button" class="btn ghost sm" id="growthPlay">▶ Ver crecimiento</button>
+                <input type="range" id="growthRange" min="0" max="320" value="0" aria-label="Explorar etapas del santuario" />
+                <button type="button" class="btn ghost sm hidden" id="growthResetBtn" title="Volver a tu progreso real">Mi nivel</button>
+              </div>
+            </div>
           </div>
           <div class="bl-stages" id="blStages"></div>
-          <ul class="bl-rules small muted">
-            <li>☀️ Sol: completaste tus misiones de hoy.</li>
-            <li>🌈 Arcoíris: llevas 3 días o más de racha y hoy ya avanzaste.</li>
-            <li>🌫️ Niebla: hoy aún no avanzas. Un bloque de 5 minutos la disipa sin culpa.</li>
-            <li>🦅 Cóndor: sobrevuela cuando llevas 7 días seguidos. <strong id="condorHint"></strong></li>
-          </ul>
+          <details class="bl-rules-details" id="blRulesDetails">
+            <summary class="bl-rules-summary">
+              <span>¿Cómo cambia el clima y el cóndor?</span>
+              <span class="bl-rules-summary-hint" id="condorSummaryHint"></span>
+            </summary>
+            <div class="bl-rules">
+              <span class="bl-rule-pill" title="Completa todas tus misiones de hoy para despejar el cielo con sol pleno.">
+                <svg class="bl-rule-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#FDE047"/><path d="M10 2v2.2M10 15.8V18M2 10h2.2M15.8 10H18M4.3 4.3l1.6 1.6M14.1 14.1l1.6 1.6M15.7 4.3l-1.6 1.6M5.9 14.1l-1.6 1.6" stroke="#F59E0B" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span><strong>Sol:</strong> misiones de hoy listas</span>
+              </span>
+              <span class="bl-rule-pill" title="Lleva 3 días o más de racha y avanza hoy para activar el arcoíris andino.">
+                <svg class="bl-rule-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14a7 7 0 0 1 14 0" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/><path d="M5.2 14a4.8 4.8 0 0 1 9.6 0" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/><path d="M7.4 14a2.6 2.6 0 0 1 5.2 0" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/></svg>
+                <span><strong>Arcoíris:</strong> 3+ días de racha</span>
+              </span>
+              <span class="bl-rule-pill" title="Si hoy aún no avanzas, aparece neblina suave; un bloque de 5 min la disipa sin culpa.">
+                <svg class="bl-rule-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5a3.5 3.5 0 0 1 .4-7 4.2 4.2 0 0 1 8.1.9A2.8 2.8 0 0 1 14.5 10.5Z" fill="#BAE6FD"/><path d="M3 13.5h12M5 16.5h11" stroke="#7DD3FC" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <span><strong>Niebla:</strong> 5 min hoy la disipa</span>
+              </span>
+              <span class="bl-rule-pill" title="El Cóndor andino sobrevuela tu santuario al alcanzar 7 días seguidos.">
+                <svg class="bl-rule-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 11Q5.5 5.5 1.5 8.5Q5 11.5 8.5 12Z" fill="#334155"/><path d="M10 11Q14.5 5.5 18.5 8.5Q15 11.5 11.5 12Z" fill="#334155"/><circle cx="11.5" cy="10.5" r="1.4" fill="#F8FAFC"/><path d="M12.5 10.2l2 .6-2 .6Z" fill="#F59E0B"/></svg>
+                <span><strong>Cóndor:</strong> 7 días · <strong id="condorHint"></strong></span>
+              </span>
+            </div>
+          </details>
         </div>
 
         <div class="biome-metrics">
@@ -780,19 +887,72 @@
 
         <div class="zones-grid">
           <div class="card zone">
-            <div class="zone-art">🌺</div>
+            <div class="zone-head">
+              <div class="zone-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" class="zone-svg">
+                  <circle cx="32" cy="34" r="24" fill="rgba(16, 185, 129, 0.12)"/>
+                  <path d="M32 54 Q30 38 22 24" stroke="#15803D" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <path d="M32 54 Q35 36 44 22" stroke="#166534" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <path d="M32 54 Q32 34 32 18" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="25" cy="40" rx="6" ry="2.8" transform="rotate(-26 25 40)" fill="#22C55E"/>
+                  <ellipse cx="39" cy="39" rx="6" ry="2.8" transform="rotate(26 39 39)" fill="#16A34A"/>
+                  <path d="M22 24 L18 33 Q22 36 26 33 Z" fill="#E11D48"/>
+                  <path d="M20 32 Q22 37 24 32" fill="#FACC15"/>
+                  <path d="M32 18 L27 29 Q32 33 37 29 Z" fill="#F43F5E"/>
+                  <path d="M30 28 Q32 34 34 28" fill="#FDE047"/>
+                  <path d="M44 22 L40 31 Q44 34 48 31 Z" fill="#E11D48"/>
+                  <path d="M42 30 Q44 35 46 30" fill="#FACC15"/>
+                </svg>
+              </div>
+              <span class="zone-badge" id="zoneFloraBadge">1 / 3 especies descubiertas</span>
+            </div>
             <h3>Zona botánica andina</h3>
             <p class="muted">Cantuta · Queñual · Chachacoma</p>
             <button type="button" class="btn ghost sm" data-fichas="flora">Ver fichas</button>
           </div>
           <div class="card zone">
-            <div class="zone-art">🦙</div>
+            <div class="zone-head">
+              <div class="zone-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" class="zone-svg">
+                  <circle cx="32" cy="34" r="24" fill="rgba(34, 211, 238, 0.12)"/>
+                  <ellipse cx="34" cy="54" rx="14" ry="3" fill="rgba(15, 23, 42, 0.22)"/>
+                  <path d="M26 42 L26 53 M31 43 L31 53 M39 43 L39 53 M43 42 L43 53" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="29" cy="38" r="8.5" fill="#F8FAFC"/>
+                  <circle cx="37" cy="37" r="9" fill="#F8FAFC"/>
+                  <circle cx="44" cy="39" r="7.2" fill="#F1F5F9"/>
+                  <rect x="22" y="21" width="9" height="18" rx="4.5" fill="#F8FAFC"/>
+                  <path d="M21 31 Q26.5 34.5 32 31 L32.5 34 Q26.5 37.5 21 34 Z" fill="#E11D48"/>
+                  <circle cx="25.5" cy="20" r="6.8" fill="#FFFFFF"/>
+                  <ellipse cx="22.5" cy="13" rx="2" ry="4.2" transform="rotate(-12 22.5 13)" fill="#F8FAFC"/>
+                  <ellipse cx="28" cy="13" rx="2" ry="4.2" transform="rotate(12 28 13)" fill="#F8FAFC"/>
+                  <circle cx="23" cy="19.5" r="1.2" fill="#0F172A"/>
+                  <circle cx="27.5" cy="19.5" r="1.2" fill="#0F172A"/>
+                  <path d="M24 22 Q25.3 23.2 26.6 22" stroke="#475569" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <span class="zone-badge" id="zoneFaunaBadge">1 / 4 guardianes activos</span>
+            </div>
             <h3>Refugio de fauna local</h3>
             <p class="muted">Alpaca · Vicuña · Cóndor · Oso de Anteojos</p>
             <button type="button" class="btn ghost sm" data-fichas="fauna">Ver fichas</button>
           </div>
           <div class="card zone">
-            <div class="zone-art">🌳</div>
+            <div class="zone-head">
+              <div class="zone-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" class="zone-svg">
+                  <circle cx="32" cy="34" r="24" fill="rgba(139, 92, 246, 0.12)"/>
+                  <path d="M12 48 L24 28 L34 40 L44 24 L54 48 Z" fill="#475569" opacity="0.55"/>
+                  <path d="M24 28 L20 34 L24 32.5 L28 34 Z M44 24 L39 32 L44 30 L49 32 Z" fill="#F8FAFC"/>
+                  <path d="M32 54 Q29 43 33 33" stroke="#9A3412" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <path d="M31 43 Q24 38 22 33" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <circle cx="23" cy="30" r="8" fill="#15803D"/>
+                  <circle cx="39" cy="29" r="8.5" fill="#16A34A"/>
+                  <circle cx="32" cy="24" r="10.5" fill="#22C55E"/>
+                  <circle cx="35" cy="22" r="5" fill="#4ADE80" opacity="0.6"/>
+                </svg>
+              </div>
+              <span class="zone-badge" id="zoneEcoBadge">0% del reto colectivo</span>
+            </div>
             <h3>Conservación responsable</h3>
             <p class="muted">Reto colectivo auditable y Fondo ESG 10%</p>
             <button type="button" class="btn ghost sm" data-fichas="infra">Ver detalles</button>

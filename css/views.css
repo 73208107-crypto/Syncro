@@ -332,7 +332,37 @@
       gap: 20px;
     }
     .zone { display: flex; flex-direction: column; gap: 8px; }
-    .zone-art { font-size: 48px; margin-bottom: 4px; }
+    .zone-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+    .zone-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .zone-svg { width: 46px; height: 46px; display: block; }
+    .zone-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--emerald-400);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      text-align: right;
+    }
     .transp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .transp-item {
       background: var(--bg-elevated);
@@ -859,8 +889,8 @@
 
 /* Modulación por Clima */
 .bl-scene[data-weather="fog"][data-time="day"] {
-  --sky1: #64748B; --sky2: #94A3B8; --sky3: #CBD5E1;
-  --cloud-fill: rgba(226, 232, 240, 0.75);
+  --sky1: #3B82C4; --sky2: #93C5FD; --sky3: #E0F2FE;
+  --cloud-fill: rgba(240, 249, 255, 0.88);
 }
 .bl-scene[data-weather="sun"][data-time="day"] {
   --sky1: #0284C7; --sky2: #38BDF8; --sky3: #FEF3C7;
@@ -877,6 +907,16 @@
 .bl-scene[data-season="otono"] .bl-plants { filter: sepia(0.24) saturate(1.18) hue-rotate(-8deg); }
 .bl-scene[data-time="night"] .bl-plants,
 .bl-scene[data-time="night"] .bl-fauna { filter: brightness(0.86) saturate(0.95); }
+
+/* Marco luminoso en modo claro («Mañana Andina») */
+html[data-theme="light"] .bl-scene {
+  border-color: rgba(5, 150, 105, 0.28);
+  box-shadow: inset 0 0 14px rgba(14, 116, 144, 0.08), 0 6px 20px rgba(28, 25, 23, 0.06);
+}
+html[data-theme="light"] .biome-art {
+  border-color: rgba(5, 150, 105, 0.25);
+  box-shadow: inset 0 0 10px rgba(14, 116, 144, 0.08);
+}
 
 .bl-backdrop {
   position: absolute;
@@ -932,9 +972,40 @@
   100% { transform: translateX(860px); }
 }
 
-/* Laguna y ondas al regar */
+/* Laguna, reflejos celestes y ondas al regar */
 .bl-water-shimmer { animation: waterShimmer 3.6s ease-in-out infinite alternate; }
 @keyframes waterShimmer { 0% { opacity: 0.25; transform: translateX(-3px); } 100% { opacity: 0.6; transform: translateX(4px); } }
+
+.bl-water-sun-reflect,
+.bl-water-moon-reflect {
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.bl-scene[data-time="day"][data-weather="clear"] .bl-water-sun-reflect,
+.bl-scene[data-time="day"][data-weather="sun"] .bl-water-sun-reflect,
+.bl-scene[data-time="day"][data-weather="rainbow"] .bl-water-sun-reflect {
+  opacity: 0.92;
+  animation: waterReflectPulse 4.2s ease-in-out infinite alternate;
+}
+.bl-scene[data-time="day"][data-weather="fog"] .bl-water-sun-reflect {
+  opacity: 0.28;
+}
+.bl-scene[data-time="dawn"] .bl-water-sun-reflect {
+  opacity: 0.78;
+  transform: translateX(-96px);
+}
+.bl-scene[data-time="dusk"] .bl-water-sun-reflect {
+  opacity: 0.85;
+  transform: translateX(-30px);
+}
+.bl-scene[data-time="night"] .bl-water-moon-reflect {
+  opacity: 0.88;
+  animation: waterReflectPulse 4.8s ease-in-out infinite alternate;
+}
+@keyframes waterReflectPulse {
+  0% { filter: brightness(0.92); }
+  100% { filter: brightness(1.12); }
+}
 
 .bl-ripple {
   opacity: 0;
@@ -1094,22 +1165,110 @@
   100% { transform: translate(-10px, -26px) scale(0.8); opacity: 0.35; }
 }
 
-/* Niebla suave */
+/* Partículas ambientales por estación */
+.bl-season-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+.bl-sp {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.bl-scene[data-season="primavera"] .bl-sp {
+  width: 8px;
+  height: 5px;
+  border-radius: 70% 30% 70% 30%;
+  background: radial-gradient(circle at 35% 35%, #FBCFE8, #F472B6);
+  box-shadow: 0 0 6px rgba(244, 114, 182, 0.35);
+  animation: springPetalFloat var(--sp-dur, 6s) ease-in-out var(--sp-delay, 0s) infinite;
+}
+.bl-scene[data-season="primavera"] .bl-sp.v1 {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #FEF08A;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.55);
+}
+.bl-scene[data-season="verano"] .bl-sp {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(186, 230, 253, 0.78);
+  box-shadow: 0 0 7px rgba(125, 211, 252, 0.45);
+  animation: summerMistDrift var(--sp-dur, 5.5s) ease-in-out var(--sp-delay, 0s) infinite;
+}
+.bl-scene[data-season="otono"] .bl-sp {
+  width: 9px;
+  height: 6px;
+  border-radius: 80% 15% 80% 15%;
+  background: linear-gradient(135deg, #F59E0B, #C2410C);
+  box-shadow: 0 1px 4px rgba(120, 53, 15, 0.3);
+  animation: autumnLeafFall var(--sp-dur, 6.5s) linear var(--sp-delay, 0s) infinite;
+}
+.bl-scene[data-season="otono"] .bl-sp.v1 {
+  background: linear-gradient(135deg, #FBBF24, #D97706);
+}
+.bl-scene[data-season="invierno"] .bl-sp {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.85);
+  box-shadow: 0 0 7px rgba(224, 242, 254, 0.7);
+  animation: winterFrostFloat var(--sp-dur, 7s) ease-in-out var(--sp-delay, 0s) infinite;
+}
+.bl-scene[data-season="invierno"] .bl-sp.v1 {
+  width: 3.5px;
+  height: 3.5px;
+  background: rgba(186, 230, 253, 0.8);
+}
+
+@keyframes springPetalFloat {
+  0% { opacity: 0; transform: translate(0, -10px) rotate(0deg) scale(var(--sp-scale, 1)); }
+  20% { opacity: 0.78; }
+  75% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(38px, 95px) rotate(140deg) scale(var(--sp-scale, 1)); }
+}
+@keyframes summerMistDrift {
+  0% { opacity: 0; transform: translate(0, 8px) scale(var(--sp-scale, 1)); }
+  30% { opacity: 0.65; }
+  70% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(26px, -32px) scale(var(--sp-scale, 1)); }
+}
+@keyframes autumnLeafFall {
+  0% { opacity: 0; transform: translate(0, -16px) rotate(0deg) scale(var(--sp-scale, 1)); }
+  15% { opacity: 0.86; }
+  50% { transform: translate(-22px, 55px) rotate(120deg) scale(var(--sp-scale, 1)); }
+  85% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate(20px, 125px) rotate(240deg) scale(var(--sp-scale, 1)); }
+}
+@keyframes winterFrostFloat {
+  0% { opacity: 0; transform: translate(0, -14px) scale(var(--sp-scale, 1)); }
+  25% { opacity: 0.76; }
+  75% { opacity: 0.65; }
+  100% { opacity: 0; transform: translate(-18px, 105px) scale(var(--sp-scale, 1)); }
+}
+
+/* Niebla suave (entre la cordillera y el primer plano para dar profundidad sin tapar al guardián) */
 .bl-fog {
   position: absolute;
   left: -12%;
   right: -12%;
-  height: 120px;
-  background: radial-gradient(ellipse at center, rgba(241, 245, 249, 0.72), transparent 72%);
+  height: 118px;
+  background: radial-gradient(ellipse at center, rgba(224, 242, 254, 0.62), rgba(186, 230, 253, 0.22) 48%, transparent 74%);
   opacity: 0;
   transition: opacity 1s ease;
   pointer-events: none;
-  z-index: 5;
+  z-index: 1;
 }
 .bl-fog.f1 { bottom: 72px; animation: fogMove 14s ease-in-out infinite alternate; }
-.bl-fog.f2 { bottom: 18px; animation: fogMove 18s ease-in-out infinite alternate-reverse; }
-.bl-scene[data-weather="fog"] .bl-fog { opacity: 0.8; }
-.bl-scene[data-weather="fog"][data-time="night"] .bl-fog { opacity: 0.32; }
+.bl-fog.f2 { bottom: 26px; animation: fogMove 18s ease-in-out infinite alternate-reverse; }
+.bl-scene[data-weather="fog"] .bl-fog { opacity: 0.74; }
+.bl-scene[data-weather="fog"][data-time="night"] .bl-fog { opacity: 0.28; }
 @keyframes fogMove { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
 
 /* Burbuja de diálogo y destellos al tocar guardianes */
@@ -1168,40 +1327,298 @@
   z-index: 6;
 }
 
-.bl-caption { margin: 12px 0 6px; font-size: 14px; color: var(--text-secondary); }
-.bl-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.bl-controls input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--emerald-500); }
-.bl-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 6px; }
+.bl-caption { margin: 12px 0 10px; font-size: 14px; color: var(--text-secondary); }
+.bl-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Barra protagonista de riego */
+.bl-water-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+.bl-water-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  flex-wrap: wrap;
+}
+#waterBiomeBtn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+#waterBiomeBtn:disabled {
+  box-shadow: none;
+  opacity: 0.95;
+}
+.bl-water-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 180px;
+  min-width: 160px;
+}
+.bl-water-status {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.bl-water-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.bl-water-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cyan-400), var(--emerald-400));
+  transition: width 0.35s ease;
+}
+.bl-real-earth-pill {
+  flex-shrink: 0;
+}
+
+/* Barra secundaria discreta de vista previa */
+.bl-preview-bar {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bl-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bl-preview-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+.bl-preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bl-preview-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  color: var(--cyan-400);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+}
+.bl-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bl-preview-row input[type="range"] {
+  flex: 1;
+  min-width: 150px;
+  accent-color: var(--emerald-500);
+}
+
+/* Stepper conectado de etapas (.bl-stages) */
+.bl-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 16px 0 8px;
+  padding: 4px 0;
+}
+.bl-stages-track {
+  position: absolute;
+  top: 23px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  z-index: 0;
+}
+.bl-stages-fill {
+  height: 100%;
+  width: var(--stepper-pct, 0%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald-500), var(--cyan-400));
+  transition: width 0.4s ease;
+}
 .bl-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 10px 8px;
-  border-radius: 12px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.62;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+.bl-stage:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+.bl-stage-node {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  margin-bottom: 6px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.bl-stage-svg { width: 26px; height: 26px; display: block; }
+.bl-stage strong { display: block; font-size: 12.5px; color: var(--text-primary); line-height: 1.25; }
+.bl-stage small { display: block; color: var(--text-tertiary); font-size: 11px; margin-top: 2px; }
+.bl-stage.reached { opacity: 1; }
+.bl-stage.reached .bl-stage-node {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.14);
+}
+.bl-stage.current { opacity: 1; }
+.bl-stage.current .bl-stage-node {
+  border-color: var(--emerald-400);
+  background: rgba(16, 185, 129, 0.22);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.38);
+}
+
+/* Reglas compactas colapsables en 4 píldoras */
+.bl-rules-details {
+  margin-top: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px 12px;
+}
+.bl-rules-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.bl-rules-summary::-webkit-details-marker { display: none; }
+.bl-rules-summary::after {
+  content: '▾';
+  font-size: 12px;
+  color: var(--text-tertiary);
+  transition: transform 0.2s ease;
+  margin-left: 4px;
+}
+.bl-rules-details[open] .bl-rules-summary::after { transform: rotate(180deg); }
+.bl-rules-summary-hint {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+.bl-rules {
+  margin: 10px 0 2px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bl-rule-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
-  opacity: 0.55;
-  transition: all 0.3s ease;
+  font-size: 12px;
+  color: var(--text-secondary);
 }
-.bl-stage .em { font-size: 26px; display: block; margin-bottom: 2px; }
-.bl-stage strong { display: block; font-size: 13px; color: var(--text-primary); }
-.bl-stage small { display: block; color: var(--text-tertiary); font-size: 11px; margin-top: 2px; }
-.bl-stage.reached { opacity: 1; border-color: rgba(16, 185, 129, 0.35); }
-.bl-stage.current {
-  border-color: var(--emerald-400);
-  background: rgba(16, 185, 129, 0.12);
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
-  opacity: 1;
+.bl-rule-pill strong { color: var(--text-primary); }
+.bl-rule-ico { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+
+/* Modo claro para controles, stepper, reglas y tarjetas de zona */
+html[data-theme="light"] .bl-water-bar {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.09), rgba(14, 116, 144, 0.06));
+  border-color: rgba(5, 150, 105, 0.28);
 }
-.bl-rules { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+html[data-theme="light"] .bl-water-meter,
+html[data-theme="light"] .bl-stages-track {
+  background: rgba(28, 25, 23, 0.1);
+}
+html[data-theme="light"] .bl-preview-bar,
+html[data-theme="light"] .bl-rules-details {
+  background: #F6F3EC;
+  border-color: rgba(28, 25, 23, 0.12);
+}
+html[data-theme="light"] .bl-stage-node {
+  background: #FFFDF9;
+  border-color: rgba(28, 25, 23, 0.16);
+}
+html[data-theme="light"] .bl-stage.reached .bl-stage-node {
+  background: rgba(5, 150, 105, 0.12);
+  border-color: rgba(5, 150, 105, 0.55);
+}
+html[data-theme="light"] .bl-stage.current .bl-stage-node {
+  background: rgba(5, 150, 105, 0.18);
+  border-color: var(--emerald-500);
+  box-shadow: 0 0 12px rgba(5, 150, 105, 0.22);
+}
+html[data-theme="light"] .bl-rule-pill,
+html[data-theme="light"] .zone-art {
+  background: #FFFDF9;
+  border-color: rgba(28, 25, 23, 0.1);
+}
+html[data-theme="light"] .zone-badge {
+  color: #047857;
+  background: rgba(5, 150, 105, 0.11);
+  border-color: rgba(5, 150, 105, 0.26);
+}
 
 @media (max-width: 640px) {
   .bl-scene { height: 270px; }
-  .bl-stages { grid-template-columns: repeat(2, 1fr); }
+  .bl-stages { gap: 4px; }
+  .bl-stage-node { width: 36px; height: 36px; }
+  .bl-stage-svg { width: 22px; height: 22px; }
+  .bl-stage strong { font-size: 11.5px; }
+  .bl-stages-track { top: 20px; }
   .bl-animal { transform: scale(0.84); }
   .bl-plant { transform: translateX(-50%) scale(0.82); }
   .bl-bubble { max-width: 210px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bl-cloud-svg, .bl-animal, .bl-condor, .bl-fog, .bl-plant i, .bl-fireflies span, .bl-water-shimmer { animation: none !important; }
+  .bl-cloud-svg, .bl-animal, .bl-condor, .bl-fog, .bl-plant i, .bl-fireflies span, .bl-water-shimmer, .bl-sp, .bl-water-sun-reflect, .bl-water-moon-reflect { animation: none !important; }
   .bl-condor.on { left: 40%; }
 }
 
@@ -1559,12 +1976,13 @@ button.transp-item:hover {
     text-align: center;
   }
   .bl-controls {
-    gap: 8px;
+    gap: 10px;
   }
-  .bl-controls .btn {
-    flex: 1 1 calc(50% - 4px);
+  .bl-water-main {
+    flex-direction: column;
+    align-items: stretch;
   }
-  .bl-controls input[type="range"] {
+  .bl-preview-row input[type="range"] {
     flex: 1 1 100%;
     min-width: 0;
   }
@@ -1871,24 +2289,27 @@ button.transp-item:hover {
     font-size: 14.5px;
   }
   .bl-rules {
-    font-size: 13.5px;
-    line-height: 1.5;
     gap: 6px;
   }
-  .bl-controls .btn {
+  .bl-rule-pill {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  #waterBiomeBtn {
     min-height: 44px;
-    font-size: 13.5px;
+    font-size: 14px;
+    width: 100%;
+  }
+  .bl-preview-row .btn {
+    min-height: 38px;
+    font-size: 13px;
     white-space: nowrap;
-    flex: 1 1 auto;
   }
   .bl-stage {
-    padding: 10px 8px;
-  }
-  .bl-stage .em {
-    font-size: 26px;
+    padding: 0 2px;
   }
   .bl-stage small {
-    font-size: 12px;
+    font-size: 11px;
     margin-top: 2px;
   }
   .biome-metrics {
@@ -1908,8 +2329,12 @@ button.transp-item:hover {
     gap: 8px;
   }
   .zone-art {
-    font-size: 36px;
-    margin-bottom: 0;
+    width: 48px;
+    height: 48px;
+  }
+  .zone-svg {
+    width: 40px;
+    height: 40px;
   }
   /* Transparencia en 1 columna cómoda sin apretar 3 columnas con 11.5px */
   .transp-grid {
