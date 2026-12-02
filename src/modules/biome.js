@@ -74,6 +74,14 @@ const TIME_MODES = [
   { id: 'night', label: '🌙 Noche' },
 ];
 
+const PLANT_INFO = {
+  cantuta: { name: 'Cantuta', msgs: ['Flor sagrada de los Andes: símbolo de constancia en altura.', 'Sus campanillas crecen con cada bloque completado.'] },
+  'queñual': { name: 'Queñual', msgs: ['Árbol altoandino que captura agua de neblina para el valle.', 'Sus raíces protegen el suelo frente al frío extremo.'] },
+  chachacoma: { name: 'Chachacoma', msgs: ['Arbusto aromático andino resistente al viento de puna.', 'Florece paso a paso con tu ritmo constante.'] },
+  ichu: { name: 'Ichu dorado', msgs: ['Pasto nativo de la puna que da refugio a tus guardianes.', 'Incluso en días de neblina, el ichu mantiene vivo el valle.'] },
+  wildflower: { name: 'Flor silvestre', msgs: ['Pequeños brotes que atraen mariposas y picaflores al valle.', 'Cada gota de riego despierta nuevos colores.'] },
+};
+
 const ANIMAL_MESSAGES = {
   alpaca: [
     'Respira hondo, vas a tu propio ritmo.',
@@ -263,89 +271,124 @@ function getAnimalSvg(kind) {
   if (kind === 'vicuna') {
     return `<svg viewBox="0 0 68 72" class="bl-svg-animal" aria-hidden="true">
       <ellipse cx="34" cy="67" rx="16" ry="3.5" fill="rgba(0,0,0,0.28)"/>
-      <!-- Patas delgadas -->
-      <path d="M24 46 L22 65 M30 47 L29 65 M42 47 L43 65 M47 46 L49 65" stroke="#B45309" stroke-width="3.2" stroke-linecap="round"/>
-      <!-- Cuerpo canela -->
-      <ellipse cx="36" cy="42" rx="16" ry="10" fill="#D97706"/>
-      <!-- Pechera blanca -->
-      <path d="M21 38 Q18 47 26 50 Q28 43 24 36 Z" fill="#FEF3C7"/>
-      <!-- Cuello largo -->
-      <path d="M23 39 L20 18" stroke="#D97706" stroke-width="7.5" stroke-linecap="round"/>
-      <!-- Cabeza y orejas -->
-      <ellipse cx="18" cy="17" rx="6.5" ry="5" fill="#F59E0B"/>
-      <path d="M17 13 L15 5 M21 13 L23 6" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="15.5" cy="16.5" r="1.4" fill="#1E293B"/>
-      <ellipse cx="13" cy="18.5" rx="2.5" ry="1.8" fill="#FEF3C7"/>
-      <!-- Colita -->
-      <path d="M51 39 Q57 38 55 44" stroke="#B45309" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g class="anim-step">
+        <path d="M24 46 L22 65 M42 47 L43 65" stroke="#B45309" stroke-width="3.2" stroke-linecap="round" class="anim-leg-a"/>
+        <path d="M30 47 L29 65 M47 46 L49 65" stroke="#92400E" stroke-width="3.2" stroke-linecap="round" class="anim-leg-b"/>
+        <ellipse cx="36" cy="42" rx="16" ry="10" fill="#D97706"/>
+        <path d="M21 38 Q18 47 26 50 Q28 43 24 36 Z" fill="#FEF3C7"/>
+        <path d="M51 39 Q57 37 55 43" stroke="#B45309" stroke-width="3" stroke-linecap="round" fill="none" class="anim-tail"/>
+        <g class="anim-head">
+          <path d="M23 39 L20 18" stroke="#D97706" stroke-width="7.5" stroke-linecap="round"/>
+          <ellipse cx="18" cy="17" rx="6.5" ry="5" fill="#F59E0B"/>
+          <path d="M17 13 L15 5" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" class="anim-ear-l"/>
+          <path d="M21 13 L23 6" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" class="anim-ear-r"/>
+          <circle cx="15.5" cy="16.5" r="1.4" fill="#1E293B" class="anim-eye"/>
+          <ellipse cx="13" cy="18.5" rx="2.5" ry="1.8" fill="#FEF3C7"/>
+        </g>
+      </g>
     </svg>`;
   }
 
   if (kind === 'oso') {
     return `<svg viewBox="0 0 74 68" class="bl-svg-animal" aria-hidden="true">
       <ellipse cx="37" cy="63" rx="20" ry="4" fill="rgba(0,0,0,0.3)"/>
-      <!-- Patas -->
-      <rect x="20" y="45" width="9" height="17" rx="4.5" fill="#1E1B18"/>
-      <rect x="44" y="45" width="9" height="17" rx="4.5" fill="#1E1B18"/>
-      <!-- Cuerpo robusto -->
-      <ellipse cx="37" cy="41" rx="20" ry="15" fill="#292524"/>
-      <ellipse cx="37" cy="44" rx="11" ry="9" fill="#44403C" opacity="0.5"/>
-      <!-- Cabeza y orejas -->
-      <circle cx="24" cy="25" r="12" fill="#292524"/>
-      <circle cx="15" cy="15" r="4.2" fill="#1C1917"/>
-      <circle cx="32" cy="15" r="4.2" fill="#1C1917"/>
-      <!-- Anteojos crema característicos -->
-      <circle cx="20" cy="24" r="3.8" fill="none" stroke="#FEF3C7" stroke-width="2.2"/>
-      <circle cx="28" cy="24" r="3.8" fill="none" stroke="#FEF3C7" stroke-width="2.2"/>
-      <circle cx="20" cy="24" r="1.4" fill="#0F172A"/>
-      <circle cx="28" cy="24" r="1.4" fill="#0F172A"/>
-      <!-- Hocico -->
-      <ellipse cx="24" cy="29.5" rx="4.5" ry="3.2" fill="#FDE68A"/>
-      <ellipse cx="24" cy="28.3" rx="2" ry="1.3" fill="#0F172A"/>
+      <g class="anim-step">
+        <rect x="20" y="45" width="9" height="17" rx="4.5" fill="#1E1B18" class="anim-leg-a"/>
+        <rect x="44" y="45" width="9" height="17" rx="4.5" fill="#1E1B18" class="anim-leg-b"/>
+        <ellipse cx="37" cy="41" rx="20" ry="15" fill="#292524"/>
+        <ellipse cx="37" cy="44" rx="11" ry="9" fill="#44403C" opacity="0.5"/>
+        <g class="anim-head">
+          <circle cx="24" cy="25" r="12" fill="#292524"/>
+          <circle cx="15" cy="15" r="4.2" fill="#1C1917" class="anim-ear-l"/>
+          <circle cx="32" cy="15" r="4.2" fill="#1C1917" class="anim-ear-r"/>
+          <circle cx="20" cy="24" r="3.8" fill="none" stroke="#FEF3C7" stroke-width="2.2"/>
+          <circle cx="28" cy="24" r="3.8" fill="none" stroke="#FEF3C7" stroke-width="2.2"/>
+          <circle cx="20" cy="24" r="1.4" fill="#0F172A" class="anim-eye"/>
+          <circle cx="28" cy="24" r="1.4" fill="#0F172A" class="anim-eye"/>
+          <ellipse cx="24" cy="29.5" rx="4.5" ry="3.2" fill="#FDE68A"/>
+          <ellipse cx="24" cy="28.3" rx="2" ry="1.3" fill="#0F172A"/>
+        </g>
+      </g>
     </svg>`;
   }
 
   // Alpaca por defecto (esponjosa con chalinita andina)
   return `<svg viewBox="0 0 68 74" class="bl-svg-animal" aria-hidden="true">
     <ellipse cx="34" cy="69" rx="17" ry="3.8" fill="rgba(0,0,0,0.28)"/>
-    <!-- Patas -->
-    <path d="M24 49 L24 67 M30 50 L30 67 M41 50 L41 67 M46 49 L46 67" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
-    <path d="M24 65 L24 67 M30 65 L30 67 M41 65 L41 67 M46 65 L46 67" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
-    <!-- Cuerpo esponjoso -->
-    <circle cx="27" cy="43" r="11" fill="#F8FAFC"/>
-    <circle cx="37" cy="42" r="12" fill="#F8FAFC"/>
-    <circle cx="46" cy="44" r="10" fill="#F1F5F9"/>
-    <circle cx="52" cy="40" r="5" fill="#F8FAFC"/>
-    <!-- Cuello esponjoso -->
-    <rect x="19" y="19" width="11" height="24" rx="5.5" fill="#F8FAFC"/>
-    <!-- Chalinita andina (lliclla) -->
-    <path d="M18 33 Q24 37 31 33 L32 37 Q24 41 18 37 Z" fill="#E11D48"/>
-    <path d="M19 35 Q24 38 30 35" stroke="#FACC15" stroke-width="1.4" stroke-dasharray="2 2" fill="none"/>
-    <!-- Cabeza y orejas -->
-    <circle cx="23" cy="18" r="8.5" fill="#FFFFFF"/>
-    <ellipse cx="19" cy="9" rx="2.6" ry="5.5" transform="rotate(-12 19 9)" fill="#F8FAFC"/>
-    <ellipse cx="26" cy="9" rx="2.6" ry="5.5" transform="rotate(12 26 9)" fill="#F8FAFC"/>
-    <ellipse cx="19" cy="9.5" rx="1.2" ry="3" transform="rotate(-12 19 9.5)" fill="#FDA4AF"/>
-    <ellipse cx="26" cy="9.5" rx="1.2" ry="3" transform="rotate(12 26 9.5)" fill="#FDA4AF"/>
-    <!-- Carita -->
-    <circle cx="19.5" cy="17.5" r="1.5" fill="#0F172A"/>
-    <circle cx="25.5" cy="17.5" r="1.5" fill="#0F172A"/>
-    <circle cx="17.2" cy="19.8" r="1.7" fill="#FDA4AF" opacity="0.65"/>
-    <circle cx="27.8" cy="19.8" r="1.7" fill="#FDA4AF" opacity="0.65"/>
-    <path d="M21 20.5 Q22.5 22 24 20.5" stroke="#475569" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <g class="anim-step">
+      <g class="anim-leg-a">
+        <path d="M24 49 L24 67 M41 50 L41 67" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 65 L24 67 M41 65 L41 67" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="anim-leg-b">
+        <path d="M30 50 L30 67 M46 49 L46 67" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+        <path d="M30 65 L30 67 M46 65 L46 67" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <circle cx="27" cy="43" r="11" fill="#F8FAFC"/>
+      <circle cx="37" cy="42" r="12" fill="#F8FAFC"/>
+      <circle cx="46" cy="44" r="10" fill="#F1F5F9"/>
+      <circle cx="52" cy="40" r="5" fill="#F8FAFC" class="anim-tail"/>
+      <g class="anim-head">
+        <rect x="19" y="19" width="11" height="24" rx="5.5" fill="#F8FAFC"/>
+        <path d="M18 33 Q24 37 31 33 L32 37 Q24 41 18 37 Z" fill="#E11D48"/>
+        <path d="M19 35 Q24 38 30 35" stroke="#FACC15" stroke-width="1.4" stroke-dasharray="2 2" fill="none"/>
+        <circle cx="23" cy="18" r="8.5" fill="#FFFFFF"/>
+        <g class="anim-ear-l">
+          <ellipse cx="19" cy="9" rx="2.6" ry="5.5" transform="rotate(-12 19 9)" fill="#F8FAFC"/>
+          <ellipse cx="19" cy="9.5" rx="1.2" ry="3" transform="rotate(-12 19 9.5)" fill="#FDA4AF"/>
+        </g>
+        <g class="anim-ear-r">
+          <ellipse cx="26" cy="9" rx="2.6" ry="5.5" transform="rotate(12 26 9)" fill="#F8FAFC"/>
+          <ellipse cx="26" cy="9.5" rx="1.2" ry="3" transform="rotate(12 26 9.5)" fill="#FDA4AF"/>
+        </g>
+        <circle cx="19.5" cy="17.5" r="1.5" fill="#0F172A" class="anim-eye"/>
+        <circle cx="25.5" cy="17.5" r="1.5" fill="#0F172A" class="anim-eye"/>
+        <circle cx="17.2" cy="19.8" r="1.7" fill="#FDA4AF" opacity="0.65"/>
+        <circle cx="27.8" cy="19.8" r="1.7" fill="#FDA4AF" opacity="0.65"/>
+        <path d="M21 20.5 Q22.5 22 24 20.5" stroke="#475569" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
   </svg>`;
 }
 
 export function getCondorSvg() {
-  return `<svg viewBox="0 0 88 40" class="bl-svg-condor" aria-hidden="true">
-    <path d="M44 21 Q26 6 4 14 Q18 22 36 25 Z" fill="#1E293B"/>
-    <path d="M44 21 Q62 6 84 14 Q70 22 52 25 Z" fill="#1E293B"/>
-    <path d="M12 15 Q26 11 36 19" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-    <path d="M76 15 Q62 11 52 19" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-    <ellipse cx="44" cy="23" rx="8" ry="4.5" fill="#0F172A"/>
-    <circle cx="48" cy="22" r="3" fill="#F8FAFC"/>
-    <circle cx="52" cy="21" r="2.2" fill="#334155"/>
-    <path d="M54 21 L58 22.5 L54 23 Z" fill="#F59E0B"/>
+  return `<svg viewBox="0 0 96 46" class="bl-svg-condor" aria-hidden="true">
+    <g class="condor-wing-l">
+      <path d="M46 24 Q26 4 4 14 Q18 24 38 27 Z" fill="#0F172A" stroke="rgba(226,232,240,0.4)" stroke-width="0.9"/>
+      <path d="M12 15 Q26 11 38 21" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    </g>
+    <g class="condor-wing-r">
+      <path d="M50 24 Q70 4 92 14 Q78 24 58 27 Z" fill="#0F172A" stroke="rgba(226,232,240,0.4)" stroke-width="0.9"/>
+      <path d="M84 15 Q70 11 58 21" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    </g>
+    <ellipse cx="48" cy="25" rx="9" ry="4.8" fill="#0F172A" stroke="rgba(226,232,240,0.45)" stroke-width="0.9"/>
+    <path d="M52 21.5 Q56 24 52 27.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <circle cx="57" cy="23.5" r="2.6" fill="#475569"/>
+    <path d="M59 22.8 L64 24.5 L59 25.6 Z" fill="#F59E0B"/>
+  </svg>`;
+}
+
+function getAirFaunaSvg(kind) {
+  if (kind === 'picaflor') {
+    return `<svg viewBox="0 0 42 32" class="bl-svg-air" aria-hidden="true">
+      <path d="M19 13 Q26 2 31 11 Q25 16 19 15 Z" fill="#34D399" opacity="0.88" class="air-wing"/>
+      <ellipse cx="18" cy="16" rx="7" ry="4.2" fill="#059669"/>
+      <path d="M12 17 L4 21 L11 19 Z" fill="#047857"/>
+      <circle cx="24" cy="14" r="3.4" fill="#10B981"/>
+      <circle cx="25" cy="13.4" r="0.9" fill="#0F172A"/>
+      <path d="M27 14 L36 13" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 32 26" class="bl-svg-air" aria-hidden="true">
+    <ellipse cx="16" cy="14" rx="1.4" ry="6" fill="#334155"/>
+    <g class="air-wing-l">
+      <path d="M15 12 Q6 3 4 11 Q7 17 15 15 Z" fill="#F472B6"/>
+      <path d="M15 15 Q8 17 9 22 Q13 22 15 17 Z" fill="#FBBF24"/>
+    </g>
+    <g class="air-wing-r">
+      <path d="M17 12 Q26 3 28 11 Q25 17 17 15 Z" fill="#FB7185"/>
+      <path d="M17 15 Q24 17 23 22 Q19 22 17 17 Z" fill="#FDE047"/>
+    </g>
   </svg>`;
 }
 
@@ -462,21 +505,21 @@ function spawnRainAnimation() {
   }, 1900);
 }
 
-function showAnimalReaction(btn, animalKey) {
+function showSceneReaction(el, { title, message, pitch = 523.25, wave = 'triangle', hopClass = 'happy-hop' }) {
   const scene = $('#blScene');
   const bubble = $('#blBubble');
-  if (!scene || !bubble) return;
+  if (!scene || !bubble || !el) return;
 
-  // Salto elástico del animal
-  btn.classList.remove('happy-hop');
-  void btn.offsetWidth;
-  btn.classList.add('happy-hop');
-  setTimeout(() => btn.classList.remove('happy-hop'), 700);
+  if (hopClass) {
+    el.classList.remove(hopClass);
+    void el.offsetWidth;
+    el.classList.add(hopClass);
+    setTimeout(() => el.classList.remove(hopClass), 700);
+  }
 
-  // Destellos sobre el animal
   const sparkles = $('#blSparkles');
   if (sparkles) {
-    const rect = btn.getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
     const sceneRect = scene.getBoundingClientRect();
     const cx = ((rect.left + rect.width / 2 - sceneRect.left) / sceneRect.width) * 100;
     const cy = ((rect.top - sceneRect.top) / sceneRect.height) * 100;
@@ -492,13 +535,8 @@ function showAnimalReaction(btn, animalKey) {
     }
   }
 
-  // Mensaje cálido sin culpa
-  const msgs = ANIMAL_MESSAGES[animalKey] || ANIMAL_MESSAGES.alpaca;
-  const pick = msgs[Math.floor(Math.random() * msgs.length)];
-  const label = GUARDIAN_NAMES[animalKey] || 'Guardián';
-  bubble.innerHTML = `<strong>${label}:</strong> ${pick}`;
-
-  const rect = btn.getBoundingClientRect();
+  bubble.innerHTML = `<strong>${title}:</strong> ${message}`;
+  const rect = el.getBoundingClientRect();
   const sceneRect = scene.getBoundingClientRect();
   const leftPct = Math.max(22, Math.min(78, ((rect.left + rect.width / 2 - sceneRect.left) / sceneRect.width) * 100));
   const topPx = Math.max(12, rect.top - sceneRect.top - 52);
@@ -508,9 +546,21 @@ function showAnimalReaction(btn, animalKey) {
 
   clearTimeout(bubbleTimer);
   bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 3600);
+  playSoftChime(pitch, wave, 0.22);
+}
 
+function showAnimalReaction(btn, animalKey) {
+  const msgs = ANIMAL_MESSAGES[animalKey] || ANIMAL_MESSAGES.alpaca;
+  const pick = msgs[Math.floor(Math.random() * msgs.length)];
+  const label = GUARDIAN_NAMES[animalKey] || 'Guardián';
   const pitchMap = { alpaca: 523.25, vicuna: 587.33, oso: 392.0, condor: 659.25 };
-  playSoftChime(pitchMap[animalKey] || 523.25, 'triangle', 0.22);
+  showSceneReaction(btn, { title: label, message: pick, pitch: pitchMap[animalKey] || 523.25 });
+}
+
+function showPlantReaction(btn, species) {
+  const info = PLANT_INFO[species] || PLANT_INFO.cantuta;
+  const pick = info.msgs[Math.floor(Math.random() * info.msgs.length)];
+  showSceneReaction(btn, { title: info.name, message: pick, pitch: 698.46, wave: 'sine', hopClass: 'plant-joy' });
 }
 
 /* ---------------- Render principal de la escena ---------------- */
@@ -551,6 +601,15 @@ export function renderBiomeScene(overrideEarth = null) {
   }
   if ($('#blCaption')) $('#blCaption').textContent = weather.caption;
   if ($('#previewWeather')) $('#previewWeather').textContent = weather.chip;
+
+  let dashStage = STAGES[0];
+  STAGES.forEach((st) => {
+    if (realEarth >= st.at) dashStage = st;
+  });
+  if ($('#dashEcoStage')) {
+    $('#dashEcoStage').innerHTML = `${getStageSvg(dashStage.id)}<span>${dashStage.label}</span>`;
+  }
+  if ($('#dashEcoWeather')) $('#dashEcoWeather').textContent = weather.chip;
 
   // Cóndor andino en SVG con vuelo real al desbloquearse
   if (condorEl) {
@@ -594,9 +653,9 @@ export function renderBiomeScene(overrideEarth = null) {
     plantsEl.innerHTML = visible
       .map(
         (p, idx) => `
-        <div class="bl-plant on" data-stage="${p.stage}" style="left:${p.left}%;bottom:${p.bottom}px;width:${p.size}px;--sway-delay:${p.delay}s;--pop-delay:${idx * 55}ms">
+        <button type="button" class="bl-plant on" data-plant="${p.species}" data-stage="${p.stage}" aria-label="Tocar ${PLANT_INFO[p.species]?.name || p.species}" title="Toca para ver dato botánico" style="left:${p.left}%;bottom:${p.bottom}px;width:${p.size}px;--sway-delay:${p.delay}s;--pop-delay:${idx * 55}ms">
           <i>${getPlantSvg(p.species, p.stage)}</i>
-        </div>`
+        </button>`
       )
       .join('');
   }
@@ -604,21 +663,42 @@ export function renderBiomeScene(overrideEarth = null) {
   // Fauna distribuida sin solaparse + botones interactivos
   if (faunaEl) {
     const primary = (state.profile && state.profile.guardian) || 'alpaca';
-    const animals = [{ key: primary === 'condor' ? 'alpaca' : primary, left: 30, bottom: 10, rx: '34px', size: 62 }];
+    const animals = [{ key: primary === 'condor' ? 'alpaca' : primary, left: 26, bottom: 10, rx: '36px', dur: '14s', size: 64 }];
 
     if (state.stats.blocks >= 3 && primary !== 'vicuna') {
-      animals.push({ key: 'vicuna', left: 56, bottom: 18, rx: '-28px', size: 58 });
+      animals.push({ key: 'vicuna', left: 50, bottom: 18, rx: '30px', dur: '12s', size: 60 });
     }
     if ((unlockedSpeciesCount() >= 4 || earth >= 160) && primary !== 'oso') {
-      animals.push({ key: 'oso', left: 12, bottom: 16, rx: '24px', size: 62 });
+      animals.push({ key: 'oso', left: 10, bottom: 16, rx: '28px', dur: '16s', size: 64 });
     }
 
     faunaEl.innerHTML = animals
       .map(
         (a, i) => `
-        <button type="button" class="bl-animal" data-animal="${a.key}" aria-label="Saludar a ${GUARDIAN_NAMES[a.key] || a.key}" title="Toca para saludar" style="left:${a.left}%;bottom:${a.bottom}px;width:${a.size}px;--rx:${a.rx};--roam-delay:${i * -4}s">
+        <button type="button" class="bl-animal" data-animal="${a.key}" aria-label="Saludar a ${GUARDIAN_NAMES[a.key] || a.key}" title="Toca para saludar" style="left:${a.left}%;bottom:${a.bottom}px;width:${a.size}px;--rx:${a.rx};--roam-dur:${a.dur};--roam-delay:${i * -3.5}s">
           ${getAnimalSvg(a.key)}
         </button>`
+      )
+      .join('');
+  }
+
+  // Mariposas y Picaflor andino desde etapa Brote / Floración
+  const airEl = $('#blAirFauna');
+  if (airEl) {
+    const airItems = [];
+    if (earth >= 60) {
+      airItems.push({ kind: 'mariposa', left: 22, bottom: 88, dur: '9s', delay: '0s' });
+      airItems.push({ kind: 'mariposa', left: 66, bottom: 76, dur: '11s', delay: '-4s' });
+    }
+    if (earth >= 140) {
+      airItems.push({ kind: 'picaflor', left: 42, bottom: 96, dur: '8s', delay: '-2s' });
+    }
+    airEl.innerHTML = airItems
+      .map(
+        (item) => `
+        <span class="bl-air-item ${item.kind}" style="left:${item.left}%;bottom:${item.bottom}px;--air-dur:${item.dur};--air-delay:${item.delay}">
+          ${getAirFaunaSvg(item.kind)}
+        </span>`
       )
       .join('');
   }
@@ -740,11 +820,17 @@ export function initBiomeModule({ onWatered = () => {} } = {}) {
     playSoftChime(493.88, 'sine', 0.16);
   });
 
-  // Micro-interacción táctil al tocar cualquier guardián (fauna o cóndor)
+  // Micro-interacción táctil al tocar cualquier guardián (fauna, cóndor o plantas)
   $('#blFauna')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.bl-animal');
     if (!btn) return;
     showAnimalReaction(btn, btn.dataset.animal);
+  });
+
+  $('#blPlants')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.bl-plant');
+    if (!btn) return;
+    showPlantReaction(btn, btn.dataset.plant);
   });
 
   $('#blCondor')?.addEventListener('click', (e) => {

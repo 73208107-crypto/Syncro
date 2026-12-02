@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/views.css" />
 <link rel="stylesheet" href="css/chatbot.css" />
 </head>
-<body>
+<body class="app-page">
 
 <!-- Franja de Modo Invitado -->
 <div id="guestModeBanner" class="guest-mode-banner hidden" role="status" style="background:rgba(34,211,238,0.12);border-bottom:1px solid rgba(34,211,238,0.3);color:var(--cyan-400);padding:8px 16px;text-align:center;font-size:13px;font-weight:500;">
@@ -329,6 +329,11 @@
         </div>
         <div class="dash-meta">
           <button type="button" class="btn ghost sm" data-replay-tour id="dashTourBtn">❔ Ayuda</button>
+          <button type="button" class="streak dash-eco-pill" id="dashEcoPill" data-goto="biome" title="Ir a tu Santuario Andino">
+            <span id="dashEcoStage">🌱 Semilla</span>
+            <span class="muted">·</span>
+            <span id="dashEcoWeather">🌫️ Niebla suave</span>
+          </button>
           <div class="streak" title="Tus gotas de riego disponibles">
             <span>💧</span>
             <strong id="dashDrops">0</strong> gotas
@@ -342,6 +347,12 @@
       </header>
 
       <div class="xp-block">
+        <svg class="botanical-watermark xp-leaf" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 66C24 44 42 26 66 14"/>
+          <path d="M28 52C20 42 22 28 36 24C38 36 36 46 28 52Z"/>
+          <path d="M44 36C48 24 60 20 68 24C64 36 54 40 44 36Z"/>
+          <path d="M22 60C34 62 44 54 44 44C34 44 26 50 22 60Z"/>
+        </svg>
         <div class="xp-label">
           <span id="levelTag">Nivel 1 · Iniciando</span>
           <span id="xpText" class="muted">0 / 300 XP</span>
@@ -491,6 +502,12 @@
       </header>
 
       <div class="card timer-card" id="timerCard">
+        <svg class="botanical-watermark timer-leaf" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 102C34 68 62 40 102 18"/>
+          <path d="M38 80C26 64 30 44 50 38C54 56 50 70 38 80Z"/>
+          <path d="M62 56C68 38 86 32 100 38C94 56 78 62 62 56Z"/>
+          <path d="M30 92C48 94 62 82 62 66C46 66 34 76 30 92Z"/>
+        </svg>
         <div class="seed-stage">
           <div class="seed" id="seedVisual">🌱</div>
         </div>
@@ -803,9 +820,10 @@
               </g>
             </svg>
 
-            <button type="button" class="bl-condor locked" id="blCondor" aria-label="Cóndor andino" title="Toca para saludar al Cóndor"></button>
+            <button type="button" class="bl-condor locked" id="blCondor" aria-label="Cóndor andino" title="Cóndor andino · Desbloquéalo con 7 días de racha (toca para saludar)"></button>
             <div class="bl-plants" id="blPlants"></div>
             <div class="bl-fauna" id="blFauna"></div>
+            <div class="bl-air-fauna" id="blAirFauna" aria-hidden="true"></div>
             <div class="bl-season-particles" id="blSeasonParticles" aria-hidden="true"></div>
             <div class="bl-fireflies" aria-hidden="true">
               <span style="left:16%;bottom:24%;--ff-d:0s"></span>
@@ -820,7 +838,7 @@
             <div class="bl-rain" id="blRain" aria-hidden="true"></div>
             <div class="bl-sparkles" id="blSparkles" aria-hidden="true"></div>
             <div class="bl-bubble" id="blBubble" role="status" aria-live="polite"></div>
-            <span class="bl-tap-hint">Toca a tus guardianes ✨</span>
+            <span class="bl-tap-hint">Toca guardianes y flora ✨</span>
           </div>
           <p class="bl-caption" id="blCaption"></p>
           <div class="bl-controls">

@@ -1019,45 +1019,81 @@ html[data-theme="light"] .biome-art {
   100% { opacity: 0; transform: scale(1.75); }
 }
 
-/* Cóndor SVG interactivo */
+/* Cóndor SVG interactivo — siempre visible y con aleteo */
 .bl-condor {
   position: absolute;
   top: 28px;
-  left: 10%;
-  width: 74px;
-  height: 36px;
+  left: 14%;
+  width: 94px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
   z-index: 3;
-  transition: opacity 0.6s ease, transform 0.25s ease;
-  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+  transition: opacity 0.6s ease, filter 0.25s ease;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.42));
 }
-.bl-condor .bl-svg-condor { width: 100%; height: 100%; display: block; }
+.bl-condor .bl-svg-condor { width: 100%; height: 100%; display: block; overflow: visible; }
+.bl-scene[data-time="night"] .bl-condor,
+.bl-scene[data-time="dusk"] .bl-condor {
+  filter: drop-shadow(0 0 8px rgba(248, 250, 252, 0.35));
+}
 .bl-condor.locked {
-  opacity: 0.18;
-  left: 62%;
-  top: 46px;
-  animation: condorHover 6s ease-in-out infinite alternate;
+  opacity: 0.46;
+  left: 22%;
+  top: 34px;
+  animation: condorHover 5.5s ease-in-out infinite alternate;
 }
 .bl-condor.on {
   opacity: 1;
-  left: -12%;
-  animation: condorFly 24s linear infinite;
+  animation: condorOrbit 18s ease-in-out infinite;
 }
-.bl-condor:hover { transform: scale(1.1); }
+.bl-condor.on .bl-svg-condor {
+  animation: condorOrbitFlip 18s step-end infinite;
+}
+.condor-wing-l,
+.condor-wing-r {
+  transform-box: fill-box;
+}
+.condor-wing-l {
+  transform-origin: 90% 70%;
+  animation: condorFlapL 3.2s ease-in-out infinite;
+}
+.condor-wing-r {
+  transform-origin: 10% 70%;
+  animation: condorFlapR 3.2s ease-in-out infinite;
+}
+.bl-condor:hover { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.7)); }
 @keyframes condorHover {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(18px, -8px); }
-}
-@keyframes condorFly {
   0% { transform: translate(0, 0) scale(0.95); }
-  50% { transform: translate(54vw, -16px) scale(1.06); }
-  100% { transform: translate(112vw, 8px) scale(0.95); }
+  100% { transform: translate(24px, -10px) scale(1); }
+}
+@keyframes condorOrbit {
+  0% { left: 12%; top: 44px; transform: scale(0.94); }
+  25% { left: 45%; top: 20px; transform: scale(1.04); }
+  50% { left: 74%; top: 38px; transform: scale(0.98); }
+  75% { left: 42%; top: 60px; transform: scale(1.06); }
+  100% { left: 12%; top: 44px; transform: scale(0.94); }
+}
+@keyframes condorOrbitFlip {
+  0%, 49% { transform: scaleX(1); }
+  50%, 99% { transform: scaleX(-1); }
+}
+@keyframes condorFlapL {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-16deg); }
+  30% { transform: rotate(10deg); }
+  42% { transform: rotate(-12deg); }
+}
+@keyframes condorFlapR {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(16deg); }
+  30% { transform: rotate(-10deg); }
+  42% { transform: rotate(12deg); }
 }
 
-/* Flora SVG distribuida orgánicamente */
+/* Flora SVG distribuida orgánicamente e interactiva */
 .bl-plants {
   position: absolute;
   inset: 0;
@@ -1067,16 +1103,30 @@ html[data-theme="light"] .biome-art {
 .bl-plant {
   position: absolute;
   bottom: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
   transform-origin: bottom center;
   opacity: 0;
   transform: translateX(-50%) scale(0.25);
-  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  -webkit-tap-highlight-color: transparent;
+}
+.bl-plant:hover,
+.bl-plant:focus-visible {
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.75));
+  outline: none;
 }
 .bl-plant.on {
   opacity: 1;
   transform: translateX(-50%) scale(1);
   animation: plantPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay, 0ms) backwards;
+}
+.bl-plant.plant-joy i {
+  animation: plantJoy 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .bl-plant i {
   display: block;
@@ -1089,6 +1139,11 @@ html[data-theme="light"] .biome-art {
   0% { opacity: 0; transform: translateX(-50%) scale(0.2); }
   100% { opacity: 1; transform: translateX(-50%) scale(1); }
 }
+@keyframes plantJoy {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.14, 1.18) rotate(-5deg); }
+  70% { transform: scale(1.06) rotate(4deg); }
+}
 .bl-scene.watering .bl-plant.on {
   animation: plantDrink 0.85s ease-in-out 0.25s 2;
 }
@@ -1097,7 +1152,7 @@ html[data-theme="light"] .biome-art {
   50% { transform: translateX(-50%) scale(1.09, 1.12); filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.75)); }
 }
 
-/* Fauna SVG interactiva */
+/* Fauna SVG interactiva con movimientos orgánicos */
 .bl-fauna {
   position: absolute;
   inset: 0;
@@ -1114,7 +1169,7 @@ html[data-theme="light"] .biome-art {
   pointer-events: auto;
   transform-origin: bottom center;
   filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.36));
-  animation: roam 18s ease-in-out var(--roam-delay, 0s) infinite alternate;
+  animation: roamWalk var(--roam-dur, 14s) ease-in-out var(--roam-delay, 0s) infinite;
   -webkit-tap-highlight-color: transparent;
   transition: filter 0.2s;
 }
@@ -1123,19 +1178,118 @@ html[data-theme="light"] .biome-art {
   filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.75));
   outline: none;
 }
-.bl-svg-animal { width: 100%; height: auto; display: block; transition: transform 0.2s ease; }
-.bl-animal:hover .bl-svg-animal { transform: scale(1.08); }
-.bl-animal.happy-hop .bl-svg-animal { animation: animalHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.bl-svg-animal {
+  width: 100%; height: auto; display: block; overflow: visible;
+  animation: roamFlip var(--roam-dur, 14s) step-end var(--roam-delay, 0s) infinite;
+}
+.bl-animal:hover .bl-svg-animal { filter: brightness(1.06); }
+.bl-animal.happy-hop .bl-svg-animal,
+.bl-scene.watering .bl-animal .bl-svg-animal {
+  animation: animalHop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bl-scene.watering .bl-animal .bl-svg-animal {
+  animation-iteration-count: 2;
+  animation-delay: 0.25s;
+}
 
-@keyframes roam {
-  from { transform: translateX(0); }
-  to { transform: translateX(var(--rx, 32px)); }
+.anim-step {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: animalStepBob 1.3s ease-in-out infinite;
+}
+.anim-head {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: animalGraze 7.5s ease-in-out infinite;
+}
+.anim-ear-l,
+.anim-ear-r {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: earWiggle 3.8s ease-in-out infinite;
+}
+.anim-ear-r { animation-delay: 0.25s; }
+.anim-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eyeBlink 4.8s ease-in-out infinite;
+}
+.anim-tail {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: tailWag 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes roamWalk {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(var(--rx, 34px)); }
+}
+@keyframes roamFlip {
+  0%, 49% { transform: scaleX(-1); }
+  50%, 99% { transform: scaleX(1); }
+}
+@keyframes animalStepBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2.5px) rotate(-1.5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-2px) rotate(1.5deg); }
+}
+@keyframes animalGraze {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  72%, 86% { transform: rotate(-11deg) translateY(1.5px); }
+}
+@keyframes earWiggle {
+  0%, 75%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(-10deg); }
+  90% { transform: rotate(8deg); }
+}
+@keyframes eyeBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+@keyframes tailWag {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(10deg); }
 }
 @keyframes animalHop {
   0% { transform: translateY(0) scale(1); }
   35% { transform: translateY(-18px) scale(1.12) rotate(-4deg); }
   65% { transform: translateY(-4px) scale(0.96) rotate(3deg); }
   100% { transform: translateY(0) scale(1); }
+}
+
+/* Mariposas y Picaflor andino */
+.bl-air-fauna {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.bl-air-item {
+  position: absolute;
+  width: 24px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  animation: airFlutter var(--air-dur, 9s) ease-in-out var(--air-delay, 0s) infinite;
+}
+.bl-air-item.picaflor { width: 34px; }
+.bl-svg-air { width: 100%; height: auto; display: block; overflow: visible; }
+.air-wing,
+.air-wing-l,
+.air-wing-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: airWingBeat 0.32s ease-in-out infinite alternate;
+}
+@keyframes airFlutter {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  25% { transform: translate(22px, -16px) rotate(6deg); }
+  50% { transform: translate(42px, -4px) rotate(-3deg); }
+  75% { transform: translate(18px, 10px) rotate(5deg); }
+}
+@keyframes airWingBeat {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.35); }
 }
 
 /* Luciérnagas (noche / atardecer / santuario frondoso) */
@@ -1618,7 +1772,9 @@ html[data-theme="light"] .zone-badge {
   .bl-bubble { max-width: 210px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bl-cloud-svg, .bl-animal, .bl-condor, .bl-fog, .bl-plant i, .bl-fireflies span, .bl-water-shimmer, .bl-sp, .bl-water-sun-reflect, .bl-water-moon-reflect { animation: none !important; }
+  .bl-cloud-svg, .bl-animal, .bl-svg-animal, .anim-step, .anim-head, .anim-ear-l, .anim-ear-r, .anim-eye, .anim-tail,
+  .bl-condor, .bl-svg-condor, .condor-wing-l, .condor-wing-r, .bl-air-item, .air-wing, .air-wing-l, .air-wing-r,
+  .bl-fog, .bl-plant i, .bl-fireflies span, .bl-water-shimmer, .bl-sp, .bl-water-sun-reflect, .bl-water-moon-reflect { animation: none !important; }
   .bl-condor.on { left: 40%; }
 }
 
@@ -2421,4 +2577,241 @@ button.transp-item:hover {
   .achievements {
     grid-template-columns: 1fr;
   }
+}
+
+/* ============ MODO CLARO BOTÁNICO (SOLO app.html — MANTIENE FONDOS #F7F5F0 / #FFFDF9) ============ */
+.botanical-watermark { display: none; }
+
+.dash-eco-pill {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+#dashEcoStage {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#dashEcoStage .bl-stage-svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.dash-eco-pill:hover {
+  border-color: var(--emerald-400);
+  transform: translateY(-1px);
+}
+
+html[data-theme="light"] body.app-page {
+  --violet-700: #166534;
+  --violet-500: #15803D;
+  --violet-400: #15803D;
+  --cyan-600: #15803D;
+  --cyan-400: #15803D;
+  --emerald-600: #166534;
+  --emerald-500: #15803D;
+  --emerald-400: #15803D;
+  --border-subtle: rgba(21, 128, 61, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(21, 128, 61, 0.24);
+  --glow-violet: 0 4px 16px rgba(21, 128, 61, 0.22);
+  --glow-emerald: 0 4px 16px rgba(21, 128, 61, 0.24);
+  --glow-cyan: 0 4px 16px rgba(21, 128, 61, 0.2);
+}
+
+/* Detalles botánicos sutiles en tarjetas (sin alterar #F7F5F0 / #FFFDF9 / #F2EFE9) */
+html[data-theme="light"] body.app-page .xp-block,
+html[data-theme="light"] body.app-page .timer-card {
+  position: relative;
+  overflow: hidden;
+}
+html[data-theme="light"] body.app-page .xp-block > :not(.botanical-watermark),
+html[data-theme="light"] body.app-page .timer-card > :not(.botanical-watermark) {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="light"] body.app-page .botanical-watermark {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  color: rgba(21, 128, 61, 0.12);
+  z-index: 0;
+}
+html[data-theme="light"] body.app-page .botanical-watermark.xp-leaf {
+  right: 8px;
+  top: -10px;
+  width: 78px;
+  height: 78px;
+}
+html[data-theme="light"] body.app-page .botanical-watermark.timer-leaf {
+  right: 12px;
+  bottom: 8px;
+  width: 112px;
+  height: 112px;
+  color: rgba(21, 128, 61, 0.1);
+}
+
+/* Marca, avatar, sidebar y navegación en verde bosque / salvia */
+html[data-theme="light"] body.app-page .logo-mark,
+html[data-theme="light"] body.app-page .app-splash-mark {
+  background: linear-gradient(135deg, #22C55E, #15803D);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.25);
+}
+html[data-theme="light"] body.app-page .avatar-lg,
+html[data-theme="light"] body.app-page .profile-avatar {
+  background: linear-gradient(135deg, #16A34A, #047857);
+  color: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(21, 128, 61, 0.24);
+}
+html[data-theme="light"] body.app-page .avatar-guardian-mini,
+html[data-theme="light"] body.app-page .pf-guardian {
+  background: #FFFDF9;
+  border-color: #15803D;
+}
+html[data-theme="light"] body.app-page .nav-item.active,
+html[data-theme="light"] body.app-page .bn-item.active {
+  color: #166534;
+  border-left-color: #15803D;
+  background: linear-gradient(90deg, rgba(21, 128, 61, 0.12), rgba(5, 150, 105, 0.05));
+}
+html[data-theme="light"] body.app-page .bn-item.active {
+  background: transparent;
+}
+html[data-theme="light"] body.app-page .sidebar-user-row:hover,
+html[data-theme="light"] body.app-page.sidebar-collapsed .sidebar-user-row:hover,
+html[data-theme="light"] body.app-page .btn.ghost:hover,
+html[data-theme="light"] body.app-page .icon-btn:hover {
+  border-color: rgba(21, 128, 61, 0.45);
+  background: #EAE5DC;
+}
+html[data-theme="light"] body.app-page .sidebar-user-row.active {
+  background: linear-gradient(90deg, rgba(21, 128, 61, 0.13), rgba(5, 150, 105, 0.07));
+  border-color: rgba(21, 128, 61, 0.38);
+}
+html[data-theme="light"] body.app-page .sidebar-user-row:hover .sidebar-user-chevron,
+html[data-theme="light"] body.app-page .sidebar-user-row.active .sidebar-user-chevron {
+  color: #15803D;
+}
+
+/* Botones, barras, chips, pills y controles orgánicos */
+html[data-theme="light"] body.app-page .btn.primary {
+  background: linear-gradient(135deg, #16A34A, #15803D);
+  color: #FFFFFF;
+  border-color: rgba(21, 128, 61, 0.2);
+  box-shadow: 0 4px 16px rgba(21, 128, 61, 0.24);
+}
+html[data-theme="light"] body.app-page .btn.secondary {
+  background: rgba(21, 128, 61, 0.1);
+  color: #166534;
+  border-color: rgba(21, 128, 61, 0.32);
+}
+html[data-theme="light"] body.app-page .btn.secondary:hover {
+  background: rgba(21, 128, 61, 0.18);
+  color: #14532D;
+}
+html[data-theme="light"] body.app-page .bar-fill.violet,
+html[data-theme="light"] body.app-page .bar-fill.emerald {
+  background: linear-gradient(90deg, #166534, #16A34A, #10B981);
+}
+html[data-theme="light"] body.app-page .pill.violet,
+html[data-theme="light"] body.app-page .pill.emerald,
+html[data-theme="light"] body.app-page .pill.time-pill {
+  background: rgba(21, 128, 61, 0.11);
+  color: #166534;
+  border-color: rgba(21, 128, 61, 0.28);
+}
+html[data-theme="light"] body.app-page .dash-eco-pill {
+  border-color: rgba(21, 128, 61, 0.26);
+}
+html[data-theme="light"] body.app-page .dash-eco-pill:hover {
+  background: #EAE5DC;
+  border-color: #15803D;
+}
+html[data-theme="light"] body.app-page .chip.active {
+  background: rgba(21, 128, 61, 0.12);
+  border-color: #15803D;
+  color: #166534;
+}
+html[data-theme="light"] body.app-page .energy-value,
+html[data-theme="light"] body.app-page .active-mission,
+html[data-theme="light"] body.app-page .guided-text,
+html[data-theme="light"] body.app-page .timer.running {
+  color: #15803D;
+  text-shadow: none;
+}
+html[data-theme="light"] body.app-page input[type="range"]::-webkit-slider-thumb {
+  background: #FFFDF9;
+  box-shadow: 0 0 0 4px #15803D;
+}
+html[data-theme="light"] body.app-page .seed-stage {
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.16), rgba(5, 150, 105, 0.06) 62%, transparent 75%);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+html[data-theme="light"] body.app-page .timer-card {
+  background: radial-gradient(circle at 50% 18%, rgba(22, 163, 74, 0.08), #FFFDF9 70%);
+}
+html[data-theme="light"] body.app-page .timer-card.active-session {
+  border-color: #15803D;
+  box-shadow: 0 8px 28px rgba(21, 128, 61, 0.14);
+}
+html[data-theme="light"] body.app-page .mission:hover {
+  border-color: rgba(21, 128, 61, 0.42);
+}
+html[data-theme="light"] body.app-page .mission.done .mission-check {
+  background: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+html[data-theme="light"] body.app-page .streak .flame {
+  filter: drop-shadow(0 0 4px rgba(180, 83, 9, 0.25));
+}
+
+/* Enfoque, Santuario y Calendario */
+html[data-theme="light"] body.app-page .sound-item.active,
+html[data-theme="light"] body.app-page .cal-day-pill.active {
+  background: rgba(21, 128, 61, 0.11);
+  border-color: #15803D;
+  color: #166534;
+}
+html[data-theme="light"] body.app-page .cal-day-pill.active strong,
+html[data-theme="light"] body.app-page .subtab-btn.active {
+  color: #166534;
+}
+html[data-theme="light"] body.app-page .sec-tut {
+  border-color: rgba(21, 128, 61, 0.42);
+}
+html[data-theme="light"] body.app-page .sec-tut-dots span.active {
+  background: #15803D;
+}
+
+/* Bot asistente y pausa en tono botánico (solo app.html) */
+html[data-theme="light"] body.app-page .sbot-fab,
+html[data-theme="light"] body.app-page .sbot-send {
+  background: linear-gradient(135deg, #16A34A, #047857);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(21, 128, 61, 0.28);
+}
+html[data-theme="light"] body.app-page .sbot-head {
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.12), rgba(5, 150, 105, 0.08));
+}
+html[data-theme="light"] body.app-page .sbot-msg--user .sbot-bubble {
+  background: linear-gradient(135deg, #16A34A, #15803D);
+  color: #FFFFFF;
+}
+html[data-theme="light"] body.app-page .sbot-chip {
+  color: #166534;
+  border-color: rgba(21, 128, 61, 0.3);
+}
+html[data-theme="light"] body.app-page .sbot-chip:hover {
+  background: rgba(21, 128, 61, 0.1);
+}
+html[data-theme="light"] body.app-page .pause-breath-orb,
+html[data-theme="light"] body.app-page .breath {
+  background: radial-gradient(circle, #22C55E, #15803D);
+  box-shadow: 0 0 22px rgba(21, 128, 61, 0.34);
+}
+html[data-theme="light"] body.app-page .pause-breath-kicker {
+  color: #15803D;
 }
