@@ -14,4 +14,7 @@ window.SYNCRO_ENV = {
   // ECO_METRICS_URL: '',
   // POSTHOG_KEY: '',
   // PLAUSIBLE_DOMAIN: '73208107-crypto.github.io',
+  // GOOGLE_API_KEY: '',    // Para Google Drive Picker
+  // GOOGLE_CLIENT_ID: '',  // Para Google Drive Picker
+  // GOOGLE_CSE_ID: '',     // Para Google Programmable Search (Solo Imágenes)
 };

@@ -538,6 +538,20 @@ function endGuidedBreak() {
 }
 
 // ============ ESCUDO DE PESTAÑA (WEB) ============
+let shieldGraceUntil = 0;
+
+export function grantShieldGrace(ms = 20000) {
+  shieldGraceUntil = Math.max(shieldGraceUntil, Date.now() + ms);
+}
+
+export function clearShieldGrace() {
+  shieldGraceUntil = 0;
+}
+
+export function isShieldGraceActive() {
+  return Date.now() < shieldGraceUntil;
+}
+
 export function renderShield() {
   const on = state.focus.shield;
   const s = $('#shieldStatus');
@@ -618,7 +632,7 @@ export function initTimerModule({ onComplete, onSwitchView }) {
     const active = Boolean(fsEl());
     const btn = $('#fsToggle');
     if (btn) btn.setAttribute('aria-pressed', String(active));
-    if (!active && T.running && state.focus.shield) {
+    if (!active && T.running && state.focus.shield && !isShieldGraceActive()) {
       triggerExitAlert('Saliste de pantalla completa durante el enfoque');
     }
   });
@@ -774,7 +788,7 @@ export function initTimerModule({ onComplete, onSwitchView }) {
     const sens = state.profile.mouseleaveSensitivity || 'normal';
     if (sens === 'off') return;
     const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (isTouch || !T.running || !state.focus.shield || fsEl()) return;
+    if (isTouch || !T.running || !state.focus.shield || fsEl() || isShieldGraceActive()) return;
     const thresholdY = sens === 'strict' ? 40 : 12;
     const triggerByEdge = sens === 'strict' ? true : e.clientY <= thresholdY;
     if (triggerByEdge && Date.now() - lastExitAlert > 4000) {
@@ -785,7 +799,7 @@ export function initTimerModule({ onComplete, onSwitchView }) {
   document.addEventListener('visibilitychange', () => {
     const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (isTouch) return;
-    if (document.hidden && T.running && state.focus.shield) {
+    if (document.hidden && T.running && state.focus.shield && !isShieldGraceActive()) {
       triggerExitAlert('Cambio de pestaña o ventana durante el enfoque');
     }
   });

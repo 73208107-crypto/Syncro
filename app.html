@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/views.css" />
 <link rel="stylesheet" href="css/chatbot.css" />
+<link rel="stylesheet" href="css/focus-tools.css" />
 </head>
 <body class="app-page">
 
@@ -531,6 +532,42 @@
             <button type="button" class="btn ghost sm" id="pauseBreathToggle">Pausar guía</button>
             <button type="button" class="icon-btn" id="pauseBreathClose" aria-label="Ocultar guía" title="Ocultar guía">✕</button>
           </div>
+        </div>
+      </div>
+
+      <!-- Barra de Herramientas Flotantes para Modo Enfoque -->
+      <div class="card focus-tools-card" aria-label="Herramientas flotantes de estudio">
+        <div class="focus-tools-head">
+          <div class="focus-tools-title-wrap">
+            <h3>🧰 Espacio de Trabajo en Enfoque</h3>
+            <span class="pill">Sin salir de pantalla completa</span>
+          </div>
+          <div class="focus-tools-actions">
+            <div class="ft-launcher-wrap" id="ftLauncherWrap">
+              <button type="button" class="ft-waffle-btn" id="ftWaffleBtn" aria-expanded="false" aria-controls="ftWaffleMenu" title="Menú de aplicaciones de estudio">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+                  <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+                  <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+                </svg>
+                <span>Aplicaciones</span>
+              </button>
+              <div class="ft-waffle-menu hidden" id="ftWaffleMenu" role="menu" aria-label="Aplicaciones flotantes">
+                <button type="button" class="ft-waffle-item" data-focus-tool="docs" role="menuitem"><span class="ft-waffle-ico">📄</span><span>Docs</span></button>
+                <button type="button" class="ft-waffle-item" data-focus-tool="sheets" role="menuitem"><span class="ft-waffle-ico">📊</span><span>Sheets</span></button>
+                <button type="button" class="ft-waffle-item" data-focus-tool="slides" role="menuitem"><span class="ft-waffle-ico">📽️</span><span>Slides</span></button>
+                <button type="button" class="ft-waffle-item" data-focus-tool="images" role="menuitem"><span class="ft-waffle-ico">🖼️</span><span>Imágenes</span></button>
+                <button type="button" class="ft-waffle-item" data-focus-tool="pdf" role="menuitem"><span class="ft-waffle-ico">📑</span><span>Visor PDF</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ft-quick-strip">
+          <button type="button" class="ft-chip-btn" data-focus-tool="docs">📄 Docs</button>
+          <button type="button" class="ft-chip-btn" data-focus-tool="sheets">📊 Sheets (.xlsx)</button>
+          <button type="button" class="ft-chip-btn" data-focus-tool="slides">📽️ Slides</button>
+          <button type="button" class="ft-chip-btn" data-focus-tool="images">🖼️ Solo Imágenes</button>
+          <button type="button" class="ft-chip-btn" data-focus-tool="pdf">📑 Visor PDF</button>
         </div>
       </div>
 

@@ -61,6 +61,13 @@ export const CONFIG = {
     proWeeklyBreakdowns: Infinity,
   },
 
+  // Integraciones opcionales para Herramientas Flotantes (Google Drive Picker / CSE)
+  googleWorkspace: {
+    apiKey: env.GOOGLE_API_KEY || '',
+    clientId: env.GOOGLE_CLIENT_ID || '',
+    cseId: env.GOOGLE_CSE_ID || '',
+  },
+
   // Directorio dinámico de convenios B2B por dominio institucional
   institutions: {
     'continental.edu.pe': {

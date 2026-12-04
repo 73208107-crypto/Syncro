@@ -3,7 +3,7 @@
  * Cachea el shell modular (HTML, css/, src/) y omite llamadas a APIs externas o analítica.
  */
 
-const CACHE_NAME = 'syncro-commercial-v5-supabase';
+const CACHE_NAME = 'syncro-commercial-v7-focus-tools';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const PRECACHE_ASSETS = [
   './css/views.css',
   './css/landing.css',
   './css/chatbot.css',
+  './css/focus-tools.css',
   './env-config.js',
   './n8n-config.js',
   './src/config.js',
@@ -33,6 +34,7 @@ const PRECACHE_ASSETS = [
   './src/modules/biome.js',
   './src/modules/journal.js',
   './src/modules/chatbot.js',
+  './src/modules/focusTools.js',
   './src/ui/modals.js',
   './src/main.js',
   './src/landing.js',

@@ -38,6 +38,7 @@ import { initSectionTutorial, showSectionTutorial, hideSectionTutorial } from '.
 import { initCalendarModule, renderCalendar, renderCalTray, markSlotsDone } from './modules/calendar.js';
 import { Journal, renderJournalTimeline } from './modules/journal.js';
 import { initChatbot } from './modules/chatbot.js';
+import { initFocusToolsModule } from './modules/focusTools.js';
 
 const ROLE_LABEL = {
   universitario: 'Estudiante universitario',
@@ -974,6 +975,7 @@ async function bootstrap() {
     surface: 'app',
     getView: () => document.querySelector('.view.active')?.id?.replace('view-', '') || '',
   });
+  initFocusToolsModule();
 
   // Sincronización inicial desde Supabase (si hay sesión autenticada)
   if (ses.mode !== 'guest' && ses.accessToken) {
