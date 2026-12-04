@@ -3,7 +3,7 @@
  * Cachea el shell modular (HTML, css/, src/) y omite llamadas a APIs externas o analítica.
  */
 
-const CACHE_NAME = 'syncro-commercial-v9-tutorial-poses';
+const CACHE_NAME = 'syncro-commercial-v10-assets-sync';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -23,6 +23,7 @@ const PRECACHE_ASSETS = [
   './n8n-config.js',
   './src/config.js',
   './src/core/state.js',
+  './src/core/theme.js',
   './src/services/analyticsService.js',
   './src/services/authService.js',
   './src/services/dbService.js',
@@ -35,11 +36,16 @@ const PRECACHE_ASSETS = [
   './src/modules/journal.js',
   './src/modules/chatbot.js',
   './src/modules/focusTools.js',
+  './src/modules/tutorial.js',
   './src/ui/modals.js',
   './src/main.js',
   './src/landing.js',
   './dist/app.bundle.js',
   './dist/landing.bundle.js',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
   './icons/tutorial-bot.png',
   './icons/tutorial-bot-wave.png',
   './icons/tutorial-bot-point.png',

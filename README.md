@@ -6,12 +6,21 @@ Plataforma web de productividad sin culpa basada en regulación emocional, enfoq
 
 ```text
 ├── index.html                 # Landing comercial optimizada para CRO (B2C + B2B)
-├── app.html                   # Aplicación principal (100% modo oscuro, sin controles DEMO)
+├── app.html                   # Aplicación principal (tema claro/oscuro, sin controles DEMO)
 ├── privacidad.html            # Política de privacidad (LPDP / GDPR)
 ├── terminos.html              # Términos de uso comerciales
+├── env-config.js              # Variables públicas de entorno (Supabase, analítica, Google)
+├── n8n-config.js              # Configuración pública del chatbot de n8n
 ├── manifest.json              # Configuración PWA
 ├── sw.js                      # Service Worker offline-first
 ├── vercel.json                # Cabeceras HTTP de seguridad (CSP, X-Frame-Options)
+├── og-preview.png             # Imagen Open Graph para redes sociales
+├── dist/
+│   ├── app.bundle.js          # Bundle IIFE de app.html para compatibilidad con file://
+│   └── landing.bundle.js      # Bundle IIFE de index.html para compatibilidad con file://
+├── icons/                     # Iconos PWA y poses del bot tutorial
+├── n8n/
+│   └── syncro-bot-workflow.json # Workflow de ejemplo para importar en n8n
 ├── supabase/
 │   └── schema.sql             # Tablas relacionales + Row Level Security (RLS)
 ├── css/
@@ -20,24 +29,31 @@ Plataforma web de productividad sin culpa basada en regulación emocional, enfoq
 │   ├── layout.css             # Shell, sidebar colapsable y navegación móvil
 │   ├── components.css         # Tarjetas, botones, inputs y modales accesibles
 │   ├── views.css              # Vistas de la app (Dashboard, Enfoque, Calendario, Santuario, Perfil)
-│   └── landing.css            # Estilos de landing, planes B2C/B2B y modal institucional
+│   ├── landing.css            # Estilos de landing, planes B2C/B2B y modal institucional
+│   ├── chatbot.css            # Estilos del widget de chat flotante
+│   └── focus-tools.css        # Estilos del espacio de trabajo flotante en Enfoque
 └── src/
     ├── config.js              # Variables de entorno (Supabase, Edge Functions, Analítica, B2B)
     ├── main.js                # Punto de entrada de app.html
     ├── landing.js             # Punto de entrada de index.html
     ├── core/
-    │   └── state.js           # Estado reactivo centralizado y resolución de convenios B2B
+    │   ├── state.js           # Estado reactivo centralizado y resolución de convenios B2B
+    │   └── theme.js           # Gestor de tema claro/oscuro con persistencia
     ├── services/
     │   ├── analyticsService.js# Instrumentación CRO (PostHog / Plausible / Mixpanel)
     │   ├── authService.js     # Registro/login, Google OAuth real (Supabase) y respaldo local
     │   ├── dbService.js       # Sincronización PostgreSQL/RLS y captura de leads B2B
     │   ├── aiService.js       # Cliente Edge Functions IA + cuotas por plan (Free/Pro) + opt-in
-    │   └── ecoService.js      # Consulta de métricas reales de impacto ecológico
+    │   ├── ecoService.js      # Consulta de métricas reales de impacto ecológico
+    │   └── n8nService.js      # Cliente HTTP para el webhook del bot en n8n
     ├── modules/
-    │   ├── timer.js           # Pomodoro Date.now(), WebAudio, pausas guiadas y Escudo de Pestaña
+    │   ├── timer.js           # Pomodoro Date.now(), WebAudio, respiración/pausas y Escudo de Pestaña
     │   ├── calendar.js        # Calendario semanal inteligente, franjas de energía y export .ics
     │   ├── biome.js           # Motor del Santuario Andino vivo y riego con gotas
-    │   └── journal.js         # Diario emocional cifrado AES-GCM 256-bit (IndexedDB)
+    │   ├── journal.js         # Diario emocional cifrado AES-GCM 256-bit (IndexedDB)
+    │   ├── chatbot.js         # Interfaz del chat flotante conectado a n8n
+    │   ├── focusTools.js      # Espacio de trabajo integrado (notas, Drive, búsqueda visual)
+    │   └── tutorial.js        # Tutorial interactivo por sección con poses del guardián
     └── ui/
         └── modals.js          # Gestor unificado de modales con focus trap y cierre con Escape
 ```
