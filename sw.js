@@ -3,7 +3,7 @@
  * Cachea el shell modular (HTML, css/, src/) y omite llamadas a APIs externas o analítica.
  */
 
-const CACHE_NAME = 'syncro-commercial-v10-assets-sync';
+const CACHE_NAME = 'syncro-commercial-v12-tutorial-spaces';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

@@ -440,6 +440,9 @@
       transition: height 0.6s ease;
       position: relative;
     }
+    .chart .bar-col.is-zero {
+      opacity: 0.28;
+    }
     .chart .bar-col:hover::after {
       content: attr(data-hours);
       position: absolute;

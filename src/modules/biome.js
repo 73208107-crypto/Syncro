@@ -425,7 +425,7 @@ export function currentWeather() {
   if (workedToday) {
     return { id: 'clear', chip: '⛅ Despejando', caption: 'Ya avanzaste hoy. Cada bloque nutre tu ecosistema.' };
   }
-  return { id: 'fog', chip: '🌫️ Niebla suave', caption: 'Hoy aún no avanzas. Un bloque de 5 minutos disipa la niebla sin culpa.' };
+  return { id: 'fog', chip: '🌥️ Niebla suave', caption: 'Hoy aún no avanzas. Un bloque de 5 minutos disipa la niebla sin culpa.' };
 }
 
 export function unlockedSpeciesCount() {
@@ -901,6 +901,7 @@ export function initBiomeModule({ onWatered = () => {} } = {}) {
     $('#subtabProgreso').setAttribute('aria-selected', 'false');
     $('#santuarioSubView')?.classList.remove('hidden');
     $('#progresoSubView')?.classList.add('hidden');
+    window.dispatchEvent(new CustomEvent('syncro:biome-subtab', { detail: { subtab: 'sanctuary' } }));
   });
 
   $('#subtabProgreso')?.addEventListener('click', () => {
@@ -910,6 +911,7 @@ export function initBiomeModule({ onWatered = () => {} } = {}) {
     $('#subtabSantuario').setAttribute('aria-selected', 'false');
     $('#progresoSubView')?.classList.remove('hidden');
     $('#santuarioSubView')?.classList.add('hidden');
+    window.dispatchEvent(new CustomEvent('syncro:biome-subtab', { detail: { subtab: 'progress' } }));
   });
 
   // Fichas botánicas / fauna / transparencia

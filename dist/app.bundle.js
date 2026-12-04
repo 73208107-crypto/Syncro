@@ -2748,6 +2748,7 @@
       $('#subtabProgreso').setAttribute('aria-selected', 'false');
       $('#santuarioSubView')?.classList.remove('hidden');
       $('#progresoSubView')?.classList.add('hidden');
+      window.dispatchEvent(new CustomEvent('syncro:biome-subtab', { detail: { subtab: 'sanctuary' } }));
     });
 
     $('#subtabProgreso')?.addEventListener('click', () => {
@@ -2757,6 +2758,7 @@
       $('#subtabSantuario').setAttribute('aria-selected', 'false');
       $('#progresoSubView')?.classList.remove('hidden');
       $('#santuarioSubView')?.classList.add('hidden');
+      window.dispatchEvent(new CustomEvent('syncro:biome-subtab', { detail: { subtab: 'progress' } }));
     });
 
     // Fichas botánicas / fauna / transparencia
@@ -3581,7 +3583,7 @@
   /**
    * SYNCRO — Tutorial Guiado Interactivo por Sección (Spotlight paso a paso)
    * Destaca visualmente las partes más importantes únicamente de la sección en la que
-   * está el usuario (Hoy, Enfoque, Calendario, Santuario o Perfil). Aparece la primera
+   * está el usuario (Hoy, Enfoque, Calendario, Santuario, Mi Progreso o Perfil). Aparece la primera
    * vez que entras a esa sección o al pulsar "❔ Tutorial", y puede desactivarse cuando quieras.
    */
 
@@ -3616,8 +3618,15 @@
         selector: '#view-dashboard .card.missions',
         icon: '✅',
         pose: 'point',
-        title: 'Misiones diarias alcanzables',
-        desc: 'Marca avances pequeños o agrega tus propias tareas. Cada misión completada suma XP y gotas de riego para tu Santuario.',
+        title: 'Misiones diarias y desglose IA',
+        desc: 'Marca avances pequeños, agrega tus tareas o usa "+ Desglosar tarea grande con IA". Cada misión completada suma XP y gotas de riego.',
+      },
+      {
+        selector: '#antiParalysisBtn',
+        icon: '⚡',
+        pose: 'curious',
+        title: 'Desbloqueo Anti-Parálisis 5 min',
+        desc: 'Si sientes bloqueo para empezar, pulsa aquí para abrir un bloque breve de 5 minutos sin presión ni perfeccionismo.',
       },
       {
         selector: '#view-dashboard .card.biome-preview',
@@ -3636,6 +3645,13 @@
         desc: 'Inicia un bloque clásico o usa "5 min sin perfección" cuando te cueste arrancar para quitar la presión del reloj.',
       },
       {
+        selector: '#view-focus .focus-tools-card',
+        icon: '🧰',
+        pose: 'point',
+        title: 'Espacio de Trabajo en Enfoque',
+        desc: 'Abre Docs, Sheets, Slides, buscador de imágenes o visor PDF en ventanas flotantes sin salir de pantalla completa ni disparar alertas del Escudo.',
+      },
+      {
         selector: '#view-focus .focus-grid .card:nth-child(2)',
         icon: '🛡️',
         pose: 'point',
@@ -3646,8 +3662,8 @@
         selector: '#view-focus .card.sound-card',
         icon: '🎧',
         pose: 'curious',
-        title: 'Audio bioacústico',
-        desc: 'Activa lluvia, bosque o ruido café con volumen independiente para crear tu ambiente de concentración.',
+        title: 'Audio bioacústico y alarma',
+        desc: 'Activa lluvia, viento o ruido Lo-Fi con volumen independiente y elige el tono de alarma al finalizar tu bloque.',
       },
       {
         selector: ['#mobileChatBtn', '.sbot-fab'],
@@ -3707,9 +3723,48 @@
       {
         selector: '#view-biome .biome-metrics',
         icon: '🌺',
-        pose: 'celebrate',
+        pose: 'curious',
         title: 'Especies y progreso del ecosistema',
         desc: 'Consulta tus gotas disponibles, Puntos Tierra y las 7 especies nativas que vas desbloqueando con tu constancia.',
+      },
+      {
+        selector: '#collectiveFill',
+        closestCard: true,
+        icon: '🌎',
+        pose: 'celebrate',
+        title: 'Conservación y Reto Colectivo',
+        desc: 'Tus bloques verificados suman al reto colectivo de 150 horas junto a ARBIO Perú, con fichas de flora/fauna y comprobantes transparentes.',
+      },
+    ],
+    biome_progress: [
+      {
+        selector: '#weeklyChart',
+        closestCard: true,
+        icon: '📊',
+        pose: 'wave',
+        title: 'Progreso semanal',
+        desc: 'Visualiza tus horas verificadas de enfoque distribuidas de lunes a domingo sin comparaciones ni castigos.',
+      },
+      {
+        selector: '#emotionCard',
+        icon: '💜',
+        pose: 'curious',
+        title: 'Línea de tiempo emocional',
+        desc: 'Sigue tu evolución de ánimo y tus notas personales del diario, guardadas con cifrado local AES-256 en tu dispositivo.',
+      },
+      {
+        selector: '#achievementsCard',
+        icon: '🏅',
+        pose: 'point',
+        title: 'Tu historia en SYNCRO',
+        desc: 'Desbloquea hitos narrativos por tu constancia real, tu cuidado emocional y el crecimiento de tu santuario.',
+      },
+      {
+        selector: '#progresoSubView .card.wellbeing',
+        icon: '🫶',
+        pose: 'celebrate',
+        title: 'Red de Bienestar confidencial',
+        desc: 'Si atraviesas varios días de ánimo bajo, puedes acceder aquí a orientación privada y recursos de apoyo.',
       },
     ],
     profile: [
@@ -3725,8 +3780,15 @@
         closestCard: true,
         icon: '⚙️',
         pose: 'curious',
-        title: 'Control total de preferencias',
-        desc: 'Activa o desactiva estos tutoriales guiados automáticos cuando quieras, además de configurar recordatorios y respaldo.',
+        title: 'Preferencias y sensibilidad del Escudo',
+        desc: 'Personaliza tu horario pico, la sensibilidad del Escudo Web y activa o desactiva estos tutoriales automáticos cuando quieras.',
+      },
+      {
+        selector: '#view-profile .side-col',
+        icon: '🔐',
+        pose: 'celebrate',
+        title: 'Respaldo y privacidad total',
+        desc: 'Exporta o restaura tu progreso en JSON, repite el tutorial o gestiona tu diario y cuenta bajo control LPDP / GDPR.',
       },
     ],
   };
@@ -3776,7 +3838,28 @@
   }
 
   function getActiveView() {
-    return document.querySelector('.view.active')?.id?.replace('view-', '') || 'dashboard';
+    const view = document.querySelector('.view.active')?.id?.replace('view-', '') || 'dashboard';
+    if (view === 'biome') {
+      const progTab = $('#subtabProgreso');
+      const progView = $('#progresoSubView');
+      const inProgress =
+        (progTab && progTab.classList.contains('active')) ||
+        (progView && !progView.classList.contains('hidden'));
+      return inProgress ? 'biome_progress' : 'biome';
+    }
+    return view;
+  }
+
+  function hasBlockingOverlay() {
+    return Boolean(
+      document.querySelector('.overlay:not(.hidden)') ||
+      document.querySelector('#sbotPanel:not([hidden])')
+    );
+  }
+
+  function isTutorialOpen() {
+    const card = $('#sectionTutorialCard');
+    return Boolean(card && !card.classList.contains('hidden'));
   }
 
   function isVisibleEl(el) {
@@ -3790,15 +3873,13 @@
   function resolveTarget(step) {
     if (!step || !step.selector) return null;
     const list = Array.isArray(step.selector) ? step.selector : [step.selector];
-    let fallback = null;
     for (const sel of list) {
       const el = document.querySelector(sel);
       if (!el) continue;
       const candidate = step.closestCard ? el.closest('.card') || el : el;
       if (isVisibleEl(candidate)) return candidate;
-      if (!fallback) fallback = candidate;
     }
-    return fallback;
+    return null;
   }
 
   function ensureTourElements() {
@@ -3879,11 +3960,15 @@
       return;
     }
     const pad = 8;
+    const top = Math.max(4, rect.top - pad);
+    const left = Math.max(4, rect.left - pad);
+    const width = Math.max(24, Math.min(window.innerWidth - 4, rect.right + pad) - left);
+    const height = Math.max(24, rect.bottom + pad - top);
     spotlight.style.opacity = '1';
-    spotlight.style.top = `${Math.max(4, rect.top - pad)}px`;
-    spotlight.style.left = `${Math.max(4, rect.left - pad)}px`;
-    spotlight.style.width = `${Math.min(window.innerWidth - 8, rect.width + pad * 2)}px`;
-    spotlight.style.height = `${rect.height + pad * 2}px`;
+    spotlight.style.top = `${top}px`;
+    spotlight.style.left = `${left}px`;
+    spotlight.style.width = `${width}px`;
+    spotlight.style.height = `${height}px`;
   }
 
   function scheduleReposition() {
@@ -3961,6 +4046,7 @@
       updateSpotlightPosition();
       setTimeout(updateSpotlightPosition, 260);
       setTimeout(updateSpotlightPosition, 520);
+      setTimeout(updateSpotlightPosition, 780);
     } else {
       spotlight.style.opacity = '0';
     }
@@ -3978,21 +4064,24 @@
     if (markSeen && activeView) {
       markSectionSeen(activeView);
     }
+    activeView = null;
     activeSteps = [];
     activeIdx = 0;
   }
 
   function showSectionTutorial(view = null, { manual = false } = {}) {
-    const target = view || getActiveView();
+    const requested = view || getActiveView();
+    const target = requested === 'biome' ? getActiveView() : requested;
     const steps = SECTION_STEPS[target];
     if (!steps || !steps.length) return;
 
     if (!manual) {
       if (isTutorialDisabled()) return;
+      if (hasBlockingOverlay()) return;
       if (getSeenSections().has(target)) return;
     }
 
-    // Filtrar solo pasos cuyo elemento exista en la sección activa
+    // Filtrar solo pasos cuyo elemento exista y sea visible en la sección activa
     const validSteps = steps.filter((s) => resolveTarget(s) !== null);
     if (!validSteps.length) return;
 
@@ -4028,15 +4117,24 @@
       });
     }
 
-    // Mostrar tutorial del Bot al iniciar una sesión de Modo Enfoque
+    // Mostrar tutorial del Bot al iniciar una sesión de Modo Enfoque (sin pisar otro tutorial abierto)
     window.addEventListener('syncro:focus-started', () => {
       setTimeout(() => {
+        if (isTutorialOpen()) return;
         showSectionTutorial('focus_started', { manual: false });
       }, 320);
     });
 
+    // Cambiar tutorial automáticamente al alternar sub-pestañas en Santuario (Mi Santuario / Mi Progreso)
+    window.addEventListener('syncro:biome-subtab', (e) => {
+      const key = e.detail?.subtab === 'progress' ? 'biome_progress' : 'biome';
+      hideSectionTutorial(true);
+      showSectionTutorial(key, { manual: false });
+    });
+
     // Mantener el spotlight alineado al hacer scroll o redimensionar
     window.addEventListener('scroll', scheduleReposition, { passive: true });
+    window.addEventListener('scrollend', scheduleReposition, { passive: true });
     window.addEventListener('resize', scheduleReposition);
 
     // Atajos de teclado (Esc, flechas)
@@ -5735,6 +5833,8 @@ function initFocusToolsModule() {
         switchView('focus', true);
         startTimer();
         toast('✨ Modo Avance sin Perfección iniciado (5 min).');
+      } else {
+        setTimeout(() => showSectionTutorial('dashboard', { manual: false }), 320);
       }
     };
 
