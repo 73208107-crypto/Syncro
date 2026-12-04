@@ -3,7 +3,7 @@
  * Cachea el shell modular (HTML, css/, src/) y omite llamadas a APIs externas o analítica.
  */
 
-const CACHE_NAME = 'syncro-commercial-v7-focus-tools';
+const CACHE_NAME = 'syncro-commercial-v9-tutorial-poses';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -40,6 +40,11 @@ const PRECACHE_ASSETS = [
   './src/landing.js',
   './dist/app.bundle.js',
   './dist/landing.bundle.js',
+  './icons/tutorial-bot.png',
+  './icons/tutorial-bot-wave.png',
+  './icons/tutorial-bot-point.png',
+  './icons/tutorial-bot-curious.png',
+  './icons/tutorial-bot-celebrate.png',
 ];
 
 self.addEventListener('install', (event) => {

@@ -10,23 +10,40 @@ import { $, $$, toast } from '../ui/modals.js';
 const SEEN_KEY = 'syncro_tutorial_seen_v2';
 const DISABLED_KEY = 'syncro_tutorial_disabled_v1';
 
+const BOT_POSES = {
+  wave: { src: './icons/tutorial-bot-wave.png', width: 171, height: 260 },
+  point: { src: './icons/tutorial-bot-point.png', width: 196, height: 260 },
+  curious: { src: './icons/tutorial-bot-curious.png', width: 165, height: 260 },
+  celebrate: { src: './icons/tutorial-bot-celebrate.png', width: 196, height: 260 },
+};
+
+function preloadBotPoses() {
+  Object.values(BOT_POSES).forEach((p) => {
+    const img = new Image();
+    img.src = p.src;
+  });
+}
+
 const SECTION_STEPS = {
   dashboard: [
     {
       selector: '#checkInCard',
       icon: '⚡',
+      pose: 'wave',
       title: 'Check-in de energía sin culpa',
       desc: 'Ajusta tu nivel de energía y estado de ánimo cada día. Si hoy estás cansado, SYNCRO adapta tus bloques sin exigirte el 100%.',
     },
     {
       selector: '#view-dashboard .card.missions',
       icon: '✅',
+      pose: 'point',
       title: 'Misiones diarias alcanzables',
       desc: 'Marca avances pequeños o agrega tus propias tareas. Cada misión completada suma XP y gotas de riego para tu Santuario.',
     },
     {
       selector: '#view-dashboard .card.biome-preview',
       icon: '🌱',
+      pose: 'celebrate',
       title: 'Vista rápida de tu Santuario',
       desc: 'Aquí ves cómo responde tu ecosistema andino a tu progreso de hoy y puedes entrar directo al Santuario completo.',
     },
@@ -35,24 +52,28 @@ const SECTION_STEPS = {
     {
       selector: '#timerCard',
       icon: '⏱️',
+      pose: 'wave',
       title: 'Temporizador adaptable',
       desc: 'Inicia un bloque clásico o usa "5 min sin perfección" cuando te cueste arrancar para quitar la presión del reloj.',
     },
     {
       selector: '#view-focus .focus-grid .card:nth-child(2)',
       icon: '🛡️',
+      pose: 'point',
       title: 'Escudo Web anti-distracciones',
       desc: 'Te envía un recordatorio suave si sales de la pestaña durante tu bloque para ayudarte a volver sin culpa.',
     },
     {
       selector: '#view-focus .card.sound-card',
       icon: '🎧',
+      pose: 'curious',
       title: 'Audio bioacústico',
       desc: 'Activa lluvia, bosque o ruido café con volumen independiente para crear tu ambiente de concentración.',
     },
     {
       selector: ['#mobileChatBtn', '.sbot-fab'],
       icon: '🤖',
+      pose: 'celebrate',
       title: 'Asistente Bot para tus tareas y estudios',
       desc: '¿Te trabaste con un tema o ejercicio? Toca el botón del Bot para hacer consultas de tus tareas o estudios sin salir de SYNCRO.',
     },
@@ -61,6 +82,7 @@ const SECTION_STEPS = {
     {
       selector: ['#mobileChatBtn', '.sbot-fab', '#timerCard'],
       icon: '🤖',
+      pose: 'curious',
       title: 'Usa el Bot para consultar tus tareas o estudios',
       desc: 'Mientras corre tu bloque de enfoque, puedes tocar el botón del Bot para resolver dudas de tus tareas o estudios sin cambiar de pestaña ni distraerte.',
     },
@@ -69,18 +91,21 @@ const SECTION_STEPS = {
     {
       selector: '#view-calendar .view-header',
       icon: '✨',
+      pose: 'wave',
       title: 'Auto-planificación y exportación',
       desc: 'Usa Auto-planificar para ubicar bloques en tus horas pico o exporta tu semana a Google Calendar o archivo .ics.',
     },
     {
       selector: '#view-calendar .card.cal-card',
       icon: '📅',
+      pose: 'point',
       title: 'Agenda visual por energía',
       desc: 'Selecciona una misión de la bandeja y toca la hora en la que quieres trabajarla (en móvil puedes ver Día o Semana).',
     },
     {
       selector: '#view-calendar .card.heat-card',
       icon: '🌿',
+      pose: 'celebrate',
       title: 'Jardín de constancia',
       desc: 'Registra tus días activos acumulados para celebrar tu ritmo real sin rachas punitivas.',
     },
@@ -89,18 +114,21 @@ const SECTION_STEPS = {
     {
       selector: '#blScene',
       icon: '🏔️',
+      pose: 'wave',
       title: 'Tu Santuario Andino vivo',
       desc: 'Toca a tus guardianes (alpaca, vicuña, oso o cóndor) para saludarlos, y pulsa el chip de hora arriba para alternar amanecer, día, atardecer y noche.',
     },
     {
       selector: '#biomeLive .bl-controls',
       icon: '💧',
+      pose: 'point',
       title: 'Riego animado y crecimiento',
       desc: 'Usa 20 gotas para regar tu santuario con lluvia animada y sumar Puntos Tierra, o desliza la barra para previsualizar etapas.',
     },
     {
       selector: '#view-biome .biome-metrics',
       icon: '🌺',
+      pose: 'celebrate',
       title: 'Especies y progreso del ecosistema',
       desc: 'Consulta tus gotas disponibles, Puntos Tierra y las 7 especies nativas que vas desbloqueando con tu constancia.',
     },
@@ -109,6 +137,7 @@ const SECTION_STEPS = {
     {
       selector: '#view-profile .card.profile-hero',
       icon: '👤',
+      pose: 'wave',
       title: 'Tu perfil y guardián',
       desc: 'Aquí ves tu nivel actual, tu guardián andino y tus métricas acumuladas de constancia.',
     },
@@ -116,6 +145,7 @@ const SECTION_STEPS = {
       selector: '#pfTutorials',
       closestCard: true,
       icon: '⚙️',
+      pose: 'curious',
       title: 'Control total de preferencias',
       desc: 'Activa o desactiva estos tutoriales guiados automáticos cuando quieras, además de configurar recordatorios y respaldo.',
     },
@@ -210,15 +240,20 @@ function ensureTourElements() {
     card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', 'Tutorial guiado de la sección actual');
     card.innerHTML = `
+      <div class="sec-tut-mascot" id="secTutMascot" data-pose="wave" aria-hidden="true">
+        <img id="secTutMascotImg" src="./icons/tutorial-bot-wave.png" alt="" width="171" height="260" decoding="async" />
+      </div>
       <div class="sec-tut-top">
         <span class="sec-tut-badge" id="secTutStepBadge">Paso 1 de 3</span>
         <div class="sec-tut-dots" id="secTutDots" aria-hidden="true"></div>
         <button type="button" class="icon-btn sec-tut-close" id="secTutClose" aria-label="Cerrar tutorial" title="Cerrar (Esc)">✕</button>
       </div>
       <div class="sec-tut-body">
-        <span class="sec-tut-ico" id="secTutIcon" aria-hidden="true">💡</span>
         <div class="sec-tut-copy">
-          <strong id="secTutTitle">Guía rápida</strong>
+          <div class="sec-tut-title-row">
+            <span class="sec-tut-ico" id="secTutIcon" aria-hidden="true">💡</span>
+            <strong id="secTutTitle">Guía rápida</strong>
+          </div>
           <p id="secTutDesc"></p>
         </div>
       </div>
@@ -299,6 +334,24 @@ function renderCurrentStep() {
       .join('');
   }
 
+  const mascot = $('#secTutMascot');
+  const mascotImg = $('#secTutMascotImg');
+  if (mascot) {
+    const poseKey = BOT_POSES[step.pose] ? step.pose : 'wave';
+    const pose = BOT_POSES[poseKey];
+    mascot.dataset.pose = poseKey;
+    if (mascotImg) {
+      if (mascotImg.getAttribute('src') !== pose.src) {
+        mascotImg.setAttribute('src', pose.src);
+      }
+      mascotImg.setAttribute('width', String(pose.width));
+      mascotImg.setAttribute('height', String(pose.height));
+    }
+    mascot.classList.remove('is-hopping');
+    void mascot.offsetWidth;
+    mascot.classList.add('is-hopping');
+  }
+
   const prevBtn = $('#secTutPrev');
   const nextBtn = $('#secTutNext');
   if (prevBtn) prevBtn.style.visibility = activeIdx === 0 ? 'hidden' : 'visible';
@@ -371,6 +424,7 @@ export function showSectionTutorial(view = null, { manual = false } = {}) {
 }
 
 export function initSectionTutorial() {
+  preloadBotPoses();
   ensureTourElements();
   syncTutorialToggleUI();
 
