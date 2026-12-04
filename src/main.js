@@ -79,17 +79,28 @@ function switchView(view, force = false) {
 }
 
 // ============ DASHBOARD ============
-function getTimeGreeting(now = new Date()) {
+const LATE_NIGHT_GREETINGS = [
+  (name) => (name ? `¡Modo búho activado, ${name}! 🦉` : '¡Modo búho activado! 🦉'),
+  (name) => (name ? `¡Turno nocturno sin culpa, ${name}! 🌙` : '¡Turno nocturno sin culpa! 🌙'),
+  (name) => (name ? `¿Aún en pie o madrugando, ${name}? ☕` : '¿Aún en pie o madrugando? ☕'),
+  (name) => (name ? `¡El mundo duerme y tú avanzas, ${name}! ✨` : '¡El mundo duerme y tú avanzas! ✨'),
+  (name) => (name ? `¡Guardia de madrugada en marcha, ${name}! 🌌` : '¡Guardia de madrugada en marcha! 🌌'),
+];
+
+function getTimeGreeting(now = new Date(), first = '') {
   const h = now.getHours();
-  if (h >= 5 && h < 12) return '¡Buenos días';
-  if (h >= 12 && h < 19) return '¡Buenas tardes';
-  return '¡Buenas noches';
+  if (h >= 0 && h < 5) {
+    const slot = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate() + h;
+    const pick = LATE_NIGHT_GREETINGS[slot % LATE_NIGHT_GREETINGS.length];
+    return pick(first);
+  }
+  const base = h < 12 ? '¡Buenos días' : h < 19 ? '¡Buenas tardes' : '¡Buenas noches';
+  return first ? `${base}, ${first}!` : `${base}!`;
 }
 
 function renderGreeting() {
-  const sal = getTimeGreeting();
   const first = (state.user.name || '').trim().split(' ')[0];
-  if ($('#greeting')) $('#greeting').textContent = first ? `${sal}, ${first}!` : `${sal}!`;
+  if ($('#greeting')) $('#greeting').textContent = getTimeGreeting(new Date(), first);
 }
 
 function renderDashboard() {

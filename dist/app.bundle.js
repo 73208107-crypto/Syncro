@@ -4958,6 +4958,7 @@ function initFocusToolsModule() {
       renderBiome();
       renderProgress();
     }
+    if (view === 'dashboard') renderGreeting();
     if (view === 'calendar') renderCalendar();
     if (view === 'profile') renderProfile();
 
@@ -4966,13 +4967,33 @@ function initFocusToolsModule() {
   }
 
   // ============ DASHBOARD ============
+  const LATE_NIGHT_GREETINGS = [
+    (name) => (name ? `¡Modo búho activado, ${name}! 🦉` : '¡Modo búho activado! 🦉'),
+    (name) => (name ? `¡Turno nocturno sin culpa, ${name}! 🌙` : '¡Turno nocturno sin culpa! 🌙'),
+    (name) => (name ? `¿Aún en pie o madrugando, ${name}? ☕` : '¿Aún en pie o madrugando? ☕'),
+    (name) => (name ? `¡El mundo duerme y tú avanzas, ${name}! ✨` : '¡El mundo duerme y tú avanzas! ✨'),
+    (name) => (name ? `¡Guardia de madrugada en marcha, ${name}! 🌌` : '¡Guardia de madrugada en marcha! 🌌'),
+  ];
+
+  function getTimeGreeting(now = new Date(), first = '') {
+    const h = now.getHours();
+    if (h >= 0 && h < 5) {
+      const slot = now.getFullYear() * 372 + now.getMonth() * 31 + now.getDate() + h;
+      const pick = LATE_NIGHT_GREETINGS[slot % LATE_NIGHT_GREETINGS.length];
+      return pick(first);
+    }
+    const base = h < 12 ? '¡Buenos días' : h < 19 ? '¡Buenas tardes' : '¡Buenas noches';
+    return first ? `${base}, ${first}!` : `${base}!`;
+  }
+
+  function renderGreeting() {
+    const first = (state.user.name || '').trim().split(' ')[0];
+    if ($('#greeting')) $('#greeting').textContent = getTimeGreeting(new Date(), first);
+  }
+
   function renderDashboard() {
     const u = state.user;
-    const h = new Date().getHours();
-    const sal = h < 12 ? '¡Buenos días' : h < 19 ? '¡Buenas tardes' : '¡Buenas noches';
-    const first = (u.name || '').split(' ')[0];
-
-    if ($('#greeting')) $('#greeting').textContent = first ? `${sal}, ${first}!` : `${sal}!`;
+    renderGreeting();
     if ($('#sidebarName')) $('#sidebarName').textContent = u.name || 'Invitado';
     if ($('#sidebarLevel')) $('#sidebarLevel').textContent = `Nivel ${u.level}`;
     if ($('#sidebarAvatar')) $('#sidebarAvatar').textContent = (Array.from(u.name || '🌱')[0] || 'S').toUpperCase();
@@ -5842,6 +5863,10 @@ function initFocusToolsModule() {
     renderMissions();
     renderBiome();
     renderProgress();
+    setInterval(renderGreeting, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) renderGreeting();
+    });
     initOnboarding();
     checkRescueModal();
     if (state.user.onboarded) setTimeout(() => showSectionTutorial('dashboard', { manual: false }), 450);
