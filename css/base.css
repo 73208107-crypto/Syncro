@@ -56,12 +56,13 @@
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
     }
-    body.has-focus-ribbon .app {
+    body.has-focus-ribbon {
       padding-top: 36px;
     }
     body.has-focus-ribbon .sidebar {
       top: 36px;
       height: calc(100vh - 36px);
+      height: calc(100dvh - 36px);
     }
 
 /* ============ MICRO-TRANSICIÓN DE ARRANQUE ============ */

@@ -827,7 +827,7 @@ html[data-theme="light"] .sec-tut-spotlight {
 
 .sec-tut {
   position: fixed;
-  right: 24px;
+  right: 92px;
   bottom: 24px;
   width: min(380px, calc(100vw - 32px));
   background: rgba(16, 24, 48, 0.97);
@@ -1020,7 +1020,7 @@ html[data-theme="light"] .sec-tut-ico {
     left: 12px;
     right: 12px;
     width: auto;
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
     padding: 14px;
   }
   .sec-tut-mascot {

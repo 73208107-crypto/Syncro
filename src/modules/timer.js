@@ -392,6 +392,7 @@ export function renderTimer() {
   if (ribbonTimer) ribbonTimer.textContent = formatTime(T.remaining);
   if (ribbonGuardian) ribbonGuardian.textContent = `${guardian()} Tu guardián protege tu semilla`;
 
+  document.body.classList.toggle('has-focus-ribbon', T.running);
   document.body.classList.toggle('focus-locked', T.running && state.focus.shield);
 }
 

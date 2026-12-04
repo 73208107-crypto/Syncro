@@ -73,6 +73,12 @@ create table if not exists public.b2b_leads (
   created_at timestamptz not null default now()
 );
 
+-- ============ ÍNDICES PARA LLAVES FORÁNEAS Y RLS ============
+create index if not exists missions_user_id_idx on public.missions (user_id);
+create index if not exists focus_sessions_user_id_idx on public.focus_sessions (user_id);
+create index if not exists mood_logs_user_id_idx on public.mood_logs (user_id);
+create index if not exists calendar_slots_user_id_idx on public.calendar_slots (user_id);
+
 -- ============ ROW LEVEL SECURITY (RLS) ============
 alter table public.missions enable row level security;
 alter table public.focus_sessions enable row level security;
@@ -82,19 +88,29 @@ alter table public.biome_progress enable row level security;
 alter table public.b2b_leads enable row level security;
 
 create policy "users_own_missions" on public.missions
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 create policy "users_own_focus_sessions" on public.focus_sessions
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 create policy "users_own_mood_logs" on public.mood_logs
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 create policy "users_own_calendar_slots" on public.calendar_slots
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 create policy "users_own_biome_progress" on public.biome_progress
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 create policy "public_insert_b2b_leads" on public.b2b_leads
   for insert with check (true);
