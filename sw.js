@@ -3,7 +3,7 @@
  * Cachea el shell modular (HTML, css/, src/) y omite llamadas a APIs externas o analítica.
  */
 
-const CACHE_NAME = 'syncro-commercial-v10-assets-sync';
+const CACHE_NAME = 'syncro-commercial-v13-bot-avatar';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -51,6 +51,7 @@ const PRECACHE_ASSETS = [
   './icons/tutorial-bot-point.png',
   './icons/tutorial-bot-curious.png',
   './icons/tutorial-bot-celebrate.png',
+  './icons/sbot-avatar.png',
 ];
 
 self.addEventListener('install', (event) => {

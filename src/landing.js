@@ -140,7 +140,9 @@ scienceCounters.forEach((el) => sciObserver.observe(el));
     statusEl.textContent =
       metrics.source === 'live-api'
         ? 'Telemetría en vivo conectada · Datos auditables'
-        : 'Telemetría real activa · Sin cifras simuladas';
+        : metrics.verifiedHours > 0
+          ? 'Telemetría real activa · Sin cifras simuladas'
+          : `Reto piloto activo · Meta colectiva: ${metrics.challengeGoalHours || 150} h verificadas`;
   }
   const impactNodes = $$('[data-impact-metric]');
   const impObserver = new IntersectionObserver(

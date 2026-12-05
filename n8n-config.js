@@ -35,7 +35,7 @@ window.SYNCRO_N8N = {
   SEND_EMAIL: false,      // true = incluye el correo del usuario en cada mensaje
 
   BOT_NAME: 'Guardián SYNCRO',
-  BOT_AVATAR: '🦙',
+  BOT_AVATAR: './icons/sbot-avatar.png',
   WELCOME: '¡Hola! Soy tu guardián SYNCRO. Cuéntame qué te cuesta empezar hoy y lo vemos en pasos pequeños.',
   PLACEHOLDER: 'Escribe tu mensaje…',
   QUICK_REPLIES: [

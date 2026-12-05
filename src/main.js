@@ -74,7 +74,7 @@ function switchView(view, force = false) {
   if (view === 'calendar') renderCalendar();
   if (view === 'profile') renderProfile();
 
-  hideSectionTutorial(false);
+  hideSectionTutorial(true);
   showSectionTutorial(view, { manual: false });
 }
 
@@ -470,12 +470,22 @@ function renderProgress() {
   const chart = $('#weeklyChart');
   const totalEl = $('#weeklyTotal');
   if (chart) {
-    const max = Math.max(1, ...(state.weekly || [0]));
-    chart.innerHTML = (state.weekly || [0, 0, 0, 0, 0, 0, 0])
-      .map((h) => `<div class="chart-bar-wrap"><div class="chart-bar" style="height:${Math.max(8, Math.round((h / max) * 100))}%" title="${h} h"></div></div>`)
+    const weekly = state.weekly || [0, 0, 0, 0, 0, 0, 0];
+    const total = weekly.reduce((a, b) => a + b, 0);
+    const max = Math.max(1, ...weekly);
+    chart.classList.toggle('is-empty', total === 0);
+    chart.innerHTML = weekly
+      .map((h) => {
+        const pct = total === 0 ? 8 : Math.max(8, Math.round((h / max) * 100));
+        return `<div class="bar-col${h === 0 ? ' is-zero' : ''}" style="height:${pct}%" data-hours="${h.toFixed(1)} h" title="${h.toFixed(1)} h"></div>`;
+      })
       .join('');
-    const total = (state.weekly || []).reduce((a, b) => a + b, 0);
-    if (totalEl) totalEl.textContent = `${total.toFixed(1)} h esta semana`;
+    if (totalEl) {
+      totalEl.textContent =
+        total === 0
+          ? '0.0 h esta semana · Completa un bloque para verlo aquí'
+          : `${total.toFixed(1)} h esta semana`;
+    }
   }
 
   const achList = $('#achList');
@@ -793,6 +803,8 @@ function initOnboarding() {
       switchView('focus', true);
       startTimer();
       toast('✨ Modo Avance sin Perfección iniciado (5 min).');
+    } else {
+      setTimeout(() => showSectionTutorial('dashboard', { manual: false }), 320);
     }
   };
 

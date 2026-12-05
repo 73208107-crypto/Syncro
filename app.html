@@ -309,7 +309,7 @@
     </div>
     <div class="mobile-topbar-actions">
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Cambiar a modo claro" title="Cambiar a modo claro" aria-pressed="false"><span data-theme-icon aria-hidden="true">☀️</span></button>
-      <button type="button" class="icon-btn mobile-chat-btn hidden" id="mobileChatBtn" aria-label="Abrir asistente SYNCRO" aria-expanded="false" aria-controls="sbotPanel" title="Asistente SYNCRO">🤖</button>
+      <button type="button" class="icon-btn mobile-chat-btn hidden" id="mobileChatBtn" aria-label="Abrir asistente SYNCRO" aria-expanded="false" aria-controls="sbotPanel" title="Asistente SYNCRO"><img class="sbot-mob-img" src="./icons/sbot-avatar.png" alt="" width="26" height="26" decoding="async" /></button>
       <button type="button" class="icon-btn" data-replay-tour aria-label="Ver tutorial" title="Ver tutorial">❔</button>
     </div>
   </header>
@@ -333,7 +333,7 @@
           <button type="button" class="streak dash-eco-pill" id="dashEcoPill" data-goto="biome" title="Ir a tu Santuario Andino">
             <span id="dashEcoStage">🌱 Semilla</span>
             <span class="muted">·</span>
-            <span id="dashEcoWeather">🌫️ Niebla suave</span>
+            <span id="dashEcoWeather">🌥️ Niebla suave</span>
           </button>
           <div class="streak" title="Tus gotas de riego disponibles">
             <span>💧</span>
@@ -544,14 +544,7 @@
           </div>
           <div class="focus-tools-actions">
             <div class="ft-launcher-wrap" id="ftLauncherWrap">
-              <button type="button" class="ft-waffle-btn" id="ftWaffleBtn" aria-expanded="false" aria-controls="ftWaffleMenu" title="Menú de aplicaciones de estudio">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
-                  <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
-                  <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
-                </svg>
-                <span>Aplicaciones</span>
-              </button>
+              
               <div class="ft-waffle-menu hidden" id="ftWaffleMenu" role="menu" aria-label="Aplicaciones flotantes">
                 <button type="button" class="ft-waffle-item" data-focus-tool="docs" role="menuitem"><span class="ft-waffle-ico">📄</span><span>Docs</span></button>
                 <button type="button" class="ft-waffle-item" data-focus-tool="sheets" role="menuitem"><span class="ft-waffle-ico">📊</span><span>Sheets</span></button>
@@ -685,7 +678,7 @@
             <h3>Tu santuario en vivo</h3>
             <div class="row gap bl-chips-row">
               <button type="button" class="pill time-pill" id="blTimeChip" title="Cambiar hora del cielo">☀️ Día</button>
-              <span class="pill" id="blWeatherChip">🌫️ Niebla suave</span>
+              <span class="pill" id="blWeatherChip">🌥️ Niebla suave</span>
               <span class="pill violet" id="blSeasonChip">🌸 Primavera andina</span>
             </div>
           </div>
