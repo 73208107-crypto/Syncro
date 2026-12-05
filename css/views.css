@@ -2790,7 +2790,11 @@ html[data-theme="light"] body.app-page .sec-tut-dots span.active {
 }
 
 /* Bot asistente y pausa en tono botánico (solo app.html) */
-html[data-theme="light"] body.app-page .sbot-fab,
+html[data-theme="light"] body.app-page .sbot-fab {
+  background: radial-gradient(circle at 35% 25%, rgba(21, 128, 61, 0.14), #FFFFFF 72%);
+  border-color: rgba(21, 128, 61, 0.48);
+  box-shadow: 0 8px 22px rgba(28, 25, 23, 0.16), 0 0 14px rgba(21, 128, 61, 0.16);
+}
 html[data-theme="light"] body.app-page .sbot-send {
   background: linear-gradient(135deg, #16A34A, #047857);
   color: #FFFFFF;

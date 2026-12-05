@@ -31,8 +31,8 @@
       timeoutMs: Number(n8nEnv.TIMEOUT_MS) || 3e4,
       sendContext: n8nEnv.SEND_CONTEXT !== false,
       sendEmail: n8nEnv.SEND_EMAIL === true,
-      botName: n8nEnv.BOT_NAME || "Asistente SYNCRO",
-      botAvatar: n8nEnv.BOT_AVATAR || "\u{1F999}",
+      botName: n8nEnv.BOT_NAME || "Guardián SYNCRO",
+      botAvatar: n8nEnv.BOT_AVATAR || "./icons/sbot-avatar.png",
       welcome: n8nEnv.WELCOME || "\xA1Hola! \xBFEn qu\xE9 te puedo ayudar?",
       placeholder: n8nEnv.PLACEHOLDER || "Escribe tu mensaje\u2026",
       quickReplies: Array.isArray(n8nEnv.QUICK_REPLIES) ? n8nEnv.QUICK_REPLIES.slice(0, 4) : []
@@ -3305,6 +3305,20 @@
     if (text) node.textContent = text;
     return node;
   }
+  function isImageAvatar(val) {
+    return typeof val === "string" && (/\.(png|jpe?g|webp|svg|gif)(\?.*)?$/i.test(val) || /^(\.?\/|https?:\/\/|data:image\/)/i.test(val));
+  }
+  function createAvatarContent(avatar, imgClass = "sbot-avatar-img") {
+    if (isImageAvatar(avatar)) {
+      return el("img", {
+        class: imgClass,
+        src: avatar,
+        alt: "",
+        decoding: "async"
+      });
+    }
+    return document.createTextNode(avatar || "\u{1F331}");
+  }
   function initChatbot({ surface = "app", getView = () => "" } = {}) {
     const cfg = CONFIG.n8n;
     if (!cfg.enabled) return;
@@ -3322,12 +3336,17 @@
       "aria-expanded": "false",
       "aria-controls": "sbotPanel"
     });
-    fab.append(el("span", { class: "sbot-fab-ico", "aria-hidden": "true" }, cfg.botAvatar));
+    const fabIco = el("span", { class: "sbot-fab-ico", "aria-hidden": "true" });
+    fabIco.append(createAvatarContent(cfg.botAvatar, "sbot-fab-img"));
+    const fabStatus = el("span", { class: "sbot-fab-status", "aria-hidden": "true" });
+    fab.append(fabIco, fabStatus);
     const mobileTrigger = surface === "app" ? document.getElementById("mobileChatBtn") : null;
     if (mobileTrigger) {
       mobileTrigger.classList.remove("hidden");
       mobileTrigger.textContent = "";
-      mobileTrigger.append(el("span", { "aria-hidden": "true" }, cfg.botAvatar));
+      const mobWrap = el("span", { class: "sbot-mob-ico", "aria-hidden": "true" });
+      mobWrap.append(createAvatarContent(cfg.botAvatar, "sbot-mob-img"));
+      mobileTrigger.append(mobWrap);
       mobileTrigger.setAttribute("aria-label", `Abrir chat con ${cfg.botName}`);
       mobileTrigger.setAttribute("aria-expanded", "false");
     }
@@ -3339,7 +3358,9 @@
       hidden: ""
     });
     const head = el("header", { class: "sbot-head" });
-    head.append(el("span", { class: "sbot-avatar", "aria-hidden": "true" }, cfg.botAvatar));
+    const headAvatar = el("span", { class: "sbot-avatar", "aria-hidden": "true" });
+    headAvatar.append(createAvatarContent(cfg.botAvatar, "sbot-avatar-img"));
+    head.append(headAvatar);
     const title = el("div", { class: "sbot-title" });
     title.append(el("strong", {}, cfg.botName), el("small", {}, "Asistente en l\xEDnea"));
     head.append(title);

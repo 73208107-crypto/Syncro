@@ -48,6 +48,25 @@ function el(tag, attrs = {}, text = '') {
   return node;
 }
 
+function isImageAvatar(val) {
+  return typeof val === 'string' && (
+    /\.(png|jpe?g|webp|svg|gif)(\?.*)?$/i.test(val) ||
+    /^(\.?\/|https?:\/\/|data:image\/)/i.test(val)
+  );
+}
+
+function createAvatarContent(avatar, imgClass = 'sbot-avatar-img') {
+  if (isImageAvatar(avatar)) {
+    return el('img', {
+      class: imgClass,
+      src: avatar,
+      alt: '',
+      decoding: 'async',
+    });
+  }
+  return document.createTextNode(avatar || '🌱');
+}
+
 /**
  * @param {{ surface?: 'app'|'landing', getView?: () => string }} opts
  */
@@ -72,13 +91,18 @@ export function initChatbot({ surface = 'app', getView = () => '' } = {}) {
     'aria-expanded': 'false',
     'aria-controls': 'sbotPanel',
   });
-  fab.append(el('span', { class: 'sbot-fab-ico', 'aria-hidden': 'true' }, cfg.botAvatar));
+  const fabIco = el('span', { class: 'sbot-fab-ico', 'aria-hidden': 'true' });
+  fabIco.append(createAvatarContent(cfg.botAvatar, 'sbot-fab-img'));
+  const fabStatus = el('span', { class: 'sbot-fab-status', 'aria-hidden': 'true' });
+  fab.append(fabIco, fabStatus);
 
   const mobileTrigger = surface === 'app' ? document.getElementById('mobileChatBtn') : null;
   if (mobileTrigger) {
     mobileTrigger.classList.remove('hidden');
     mobileTrigger.textContent = '';
-    mobileTrigger.append(el('span', { 'aria-hidden': 'true' }, cfg.botAvatar));
+    const mobWrap = el('span', { class: 'sbot-mob-ico', 'aria-hidden': 'true' });
+    mobWrap.append(createAvatarContent(cfg.botAvatar, 'sbot-mob-img'));
+    mobileTrigger.append(mobWrap);
     mobileTrigger.setAttribute('aria-label', `Abrir chat con ${cfg.botName}`);
     mobileTrigger.setAttribute('aria-expanded', 'false');
   }
@@ -92,7 +116,9 @@ export function initChatbot({ surface = 'app', getView = () => '' } = {}) {
   });
 
   const head = el('header', { class: 'sbot-head' });
-  head.append(el('span', { class: 'sbot-avatar', 'aria-hidden': 'true' }, cfg.botAvatar));
+  const headAvatar = el('span', { class: 'sbot-avatar', 'aria-hidden': 'true' });
+  headAvatar.append(createAvatarContent(cfg.botAvatar, 'sbot-avatar-img'));
+  head.append(headAvatar);
   const title = el('div', { class: 'sbot-title' });
   title.append(el('strong', {}, cfg.botName), el('small', {}, 'Asistente en línea'));
   head.append(title);
